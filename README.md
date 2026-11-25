@@ -4,14 +4,31 @@
 
 > A minimalist, monochrome productivity planner built for focused work and intentional planning.
 
+**[Live app](https://briakgodfrey.github.io/deepweek/)** · **[Case study](https://briakgodfrey.com/work/weekflow.html)**
+
 ![License](https://img.shields.io/badge/license-proprietary-lightgrey.svg)
-![Version](https://img.shields.io/badge/version-1.0.0-green.svg)
+
+![Deepweek Day view: one day at a time, with subtasks one level deep (sample data)](assets/screenshots/deepweek-day.jpg)
 
 ## 🎯 Overview
 
 Deepweek is a sleek, browser-based weekly planner designed for anyone who values clean design and powerful functionality. Built with vanilla JavaScript and no build step, it's fast and private.
 
-For now: No accounts, no cloud sync, no subscriptions—just open the file and start planning. All your data stays in your browser, making it perfect for those who prioritize privacy and simplicity.
+For now: no accounts, no cloud sync, no subscriptions. Just open it and start planning. All your data stays in your browser, making it perfect for those who prioritize privacy and simplicity.
+
+## 💬 Shaped by its users
+
+Deepweek started as my own planner. Today 4 users plan with it, and their feedback decides what gets built.
+
+- **Every request gets two questions:** will people use this every week, and does it keep the promise of no account and no setup? I've had about 10 feature requests and built only the few that pass both.
+- **Day, Month and Calendar views and subtasks** were all user requests. Different people kept asking to see further ahead than seven days, and to break a big task into steps.
+- **Month view changed how people used it.** Once it shipped, users were more likely to open Deepweek and plan, not just check the current week.
+- **Reminders came next,** because users wanted one place to plan and be reminded. Without a server, reminders only go off while Deepweek is open, and that's a deliberate trade-off to keep it account-free.
+
+<p>
+  <img src="assets/screenshots/deepweek-month.jpg" alt="Month view: each day previews its tasks and a done count (sample data)" width="560">
+  <img src="assets/screenshots/deepweek-phone.jpg" alt="Day view on a phone, stacked in one column (sample data)" width="200">
+</p>
 
 ## ✨ Features
 
@@ -22,6 +39,7 @@ For now: No accounts, no cloud sync, no subscriptions—just open the file and s
 - **↳ Subtasks** - Break a task into steps; finishing the last step finishes the task
 - **⏱️ Time Estimates** - Track how long tasks should take
 - **🕐 Time Scheduling** - Assign specific times to tasks
+- **⏰ Reminders** - Get reminded at a task's start time, or minutes to a day before
 - **📝 Daily Notes** - Reflect on your day with built-in note sections
 - **💾 Auto-Save** - Everything saves automatically to browser localStorage
 
@@ -99,6 +117,23 @@ Use the **Day / Week / Month / Calendar** switcher at the top, or press **1**–
 - Check off steps individually; checking the parent task checks off all its steps
 - Drag steps by their handle to reorder them
 
+### Reminders
+1. Click **"+ Remind"** on a task
+2. Set when the task starts and when you want to be reminded (at the start time, 5 minutes before, up to 1 day before)
+3. Click **Save**. The first time, your browser asks whether Deepweek can show notifications.
+
+When a reminder goes off:
+- A card appears in Deepweek with **Open** (jumps to that day), **Snooze 10 min**, and **×** to dismiss
+- If Deepweek isn't the window you're looking at, you also get a system notification. Clicking it opens that day.
+- Completed tasks don't send reminders
+
+Good to know:
+- **Deepweek has to be open for reminders to go off.** A background tab or a minimized window is fine; reminders arrive within about a minute of their time. Without a server, nothing can wake the app once it's fully closed.
+- If reminders came due while Deepweek was closed, you'll see **"You missed a reminder"** with the list the next time you open it (for reminders in the last 24 hours)
+- **iPhone/iPad:** notifications only work in the Home Screen app (Share → Add to Home Screen, iOS 16.4+). In a Safari tab, reminders appear inside Deepweek only.
+- If you blocked notifications, reminders still appear inside Deepweek. Allow notifications in your browser's site settings to get them in the background.
+- A reminder shows **!** on its chip if the task's time can't be read (e.g. "after lunch"). Click it to pick a time.
+
 ### Using the Pomodoro Timer
 1. Click **"Start"** in the sidebar to begin a 25-minute focus session
 2. The timer will automatically switch to a 5-minute break
@@ -122,6 +157,7 @@ Use the **Day / Week / Month / Calendar** switcher at the top, or press **1**–
 - `manifest.webmanifest` - App name, icons, and colors used when installed
 - `sw.js` - Service worker that caches the app for offline use
 - `js/pwa.js` - Registers the service worker, shows the update prompt and the install button
+- `js/reminders.js` - Schedules task reminders, shows reminder cards and notifications, and the Remind Me dialog
 - `assets/icons/` - App icons (`icon.svg` is the source; the PNGs are generated from it)
 
 **Browser Compatibility:**
@@ -134,6 +170,7 @@ Use the **Day / Week / Month / Calendar** switcher at the top, or press **1**–
 - Data persists between sessions
 - Export with **Ctrl+S**, import from a JSON backup
 - If saved data can't be read, a copy is kept under a `plannerData.corrupt-<timestamp>` key and the app starts fresh
+- Which reminders have already gone off (and any snoozes) is stored per device under `reminderState`, separate from your planner, so it isn't included in exports
 
 ## 🚢 Releasing Updates
 
@@ -161,6 +198,8 @@ The design embraces **refined minimalism**:
 - [X] Data export (JSON/CSV)
 - [X] Drag-and-drop task reordering
 - [ ] Recurring tasks
+- [X] Task reminders
+- [ ] Reminders when the app is closed (needs a server for push notifications)
 - [X] Calendar view
 - [X] Day and month views
 - [X] Subtasks
@@ -172,10 +211,7 @@ The design embraces **refined minimalism**:
 
 ## 🤝 Contributing
 
-This is a personal project, but suggestions and feedback are welcome! Feel free to:
-- Open issues for bugs or feature requests
-- Submit pull requests for improvements
-- Fork and customize for your own use
+This is a personal project, but suggestions and feedback are welcome! [Open an issue](https://github.com/briakgodfrey/deepweek/issues) for bugs or feature requests. Because of the license below, I'm not accepting pull requests or modified versions.
 
 ## 📄 License
 
@@ -183,15 +219,15 @@ Proprietary License - Free to use as-is for personal or commercial purposes. Mod
 
 ## 👩‍💻 About
 
-Built by **Bria** ([Briabytes](https://github.com/briakgodfrey))
+Designed and built by **Brianna Godfrey** ([portfolio](https://briakgodfrey.com) · [GitHub](https://github.com/briakgodfrey))
 
-This planner was born from a simple need: a productivity tool that's fast, private, and doesn't require creating yet another account. No cloud sync, no subscription, no tracking—just a solid planner that works offline and respects your data.
+This planner was born from a simple need: a productivity tool that's fast, private, and doesn't require creating yet another account. No cloud sync, no subscription, no tracking. Just a solid planner that works offline and respects your data.
 
 Perfect for students juggling coursework, developers managing side projects, or anyone who wants to plan their week without the bloat of traditional productivity apps.
 
 **Connect:**
 - 🌐 [Blog](https://briabytes.com)
-- 📺 [Twitch](https://twitch.tv/briabytes)
+- 📺 [Twitch](https://www.twitch.tv/bria_bytes)
 
 ## 🙏 Acknowledgments
 

@@ -875,6 +875,14 @@ function renderCalendarView(container) {
         return { day, events, unscheduled, maxLanes };
     });
 
+    // Each section name gets its own colour (used by the Bloom theme), in the
+    // order sections first appear this week, so the same name matches every day
+    const sectionTones = new Map();
+    columns.forEach(({ events }) => events.forEach(({ section }) => {
+        const name = section.name.trim().toLowerCase();
+        if (!sectionTones.has(name)) sectionTones.set(name, sectionTones.size % 5);
+    }));
+
     const hourCount = lastHour - firstHour;
     const gridHeight = hourCount * CALENDAR_HOUR_HEIGHT;
     const pxPerMinute = CALENDAR_HOUR_HEIGHT / 60;
@@ -895,17 +903,18 @@ function renderCalendarView(container) {
     }).join('');
 
     const bodies = columns.map(({ day, events }) => {
-        const blocks = events.map(({ task, start, end, lane, lanes }) => {
+        const blocks = events.map(({ task, section, start, end, lane, lanes }) => {
             const top = (start - firstHour * 60) * pxPerMinute;
             const height = Math.max((end - start) * pxPerMinute, 24);
             const width = 100 / lanes;
             const label = escapeHtml(task.text) || 'Untitled task';
             // Blocks too short for two lines show the time and name on one line
             const compact = height < 40 ? ' compact' : '';
+            const tone = ` tone-${sectionTones.get(section.name.trim().toLowerCase())}`;
             // How many lines of the name fit under the time label; the rest ends in "…"
             const textLines = Math.max(1, Math.floor((height - 21) / 15.6));
             return `
-                <button class="cal-event${compact}${task.completed ? ' done' : ''}"
+                <button class="cal-event${compact}${tone}${task.completed ? ' done' : ''}"
                     style="top:${top}px; --event-height:${height}px; --text-lines:${textLines}; left:${lane * width}%; width:calc(${width}% - 4px)"
                     onclick="openDay('${week.id}', '${day.id}')"
                     title="${escapeHtml(task.time)} · ${label}">
@@ -1520,7 +1529,7 @@ function importData(event) {
 // Initialize on load
 window.addEventListener('load', () => {
     loadData();
-    loadDarkMode();
+    loadTheme();
     loadViewPreference();
     
     // Initialize default week if starting fresh
@@ -1575,33 +1584,42 @@ window.addEventListener('click', (e) => {
     }
 });
 
-// Dark Mode
-function toggleDarkMode() {
-    const body = document.body;
-    const isDark = body.classList.toggle('dark-mode');
-    
-    // Update icon
-    const icon = document.querySelector('.theme-icon');
-    icon.textContent = isDark ? '🌙' : '☀️';
-    
-    // Save preference
-    storageSet('darkMode', isDark ? 'enabled' : 'disabled');
-    updateThemeColor(isDark);
+// Themes: Light (the default), Dark, and Bloom (soft pastel with flowers)
+const THEMES = ['light', 'dark', 'bloom'];
+const THEME_BAR_COLORS = { light: '#ffffff', dark: '#0f0f0f', bloom: '#fff8f4' };
+
+function currentTheme() {
+    if (document.body.classList.contains('dark-mode')) return 'dark';
+    if (document.body.classList.contains('theme-bloom')) return 'bloom';
+    return 'light';
 }
 
-// Match the browser/app title bar to the current theme
-function updateThemeColor(isDark) {
+function setTheme(theme) {
+    if (!THEMES.includes(theme)) theme = 'light';
+    document.body.classList.toggle('dark-mode', theme === 'dark');
+    document.body.classList.toggle('theme-bloom', theme === 'bloom');
+    storageSet('theme', theme);
+    // Remember the last light theme so Ctrl + D can return to it
+    if (theme !== 'dark') storageSet('lightTheme', theme);
+
+    // Match the browser/app title bar to the theme
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', isDark ? '#0f0f0f' : '#ffffff');
+    if (meta) meta.setAttribute('content', THEME_BAR_COLORS[theme]);
+    document.querySelectorAll('.theme-swatch').forEach(swatch => {
+        swatch.setAttribute('aria-pressed', String(swatch.dataset.theme === theme));
+    });
 }
 
-function loadDarkMode() {
-    const darkMode = storageGet('darkMode');
-    if (darkMode === 'enabled') {
-        document.body.classList.add('dark-mode');
-        document.querySelector('.theme-icon').textContent = '🌙';
-        updateThemeColor(true);
-    }
+// Ctrl + D: switch between dark and the last light theme
+function toggleDarkMode() {
+    setTheme(currentTheme() === 'dark' ? (storageGet('lightTheme') || 'light') : 'dark');
+}
+
+function loadTheme() {
+    let theme = storageGet('theme');
+    // Before themes existed, only a dark mode on/off setting was saved
+    if (!THEMES.includes(theme)) theme = storageGet('darkMode') === 'enabled' ? 'dark' : 'light';
+    setTheme(theme);
 }
 
 // Help Modal

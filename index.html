@@ -19,10 +19,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     
     <!-- Fonts -->
-    <link rel="stylesheet" href="css/fonts.css?v=8">
+    <link rel="stylesheet" href="css/fonts.css?v=9">
     
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=8">
+    <link rel="stylesheet" href="css/styles.css?v=9">
 </head>
 <body>
     <div class="app-container">
@@ -31,9 +31,11 @@
             <div class="sidebar-header">
                 <div class="logo">Deepweek</div>
                 <div class="tagline">Plan the week. Do the deep work.</div>
-                <button class="theme-toggle" onclick="toggleDarkMode()" title="Toggle dark mode">
-                    <span class="theme-icon">☀️</span>
-                </button>
+                <div class="theme-picker" role="group" aria-label="Theme">
+                    <button class="theme-swatch swatch-light" data-theme="light" onclick="setTheme('light')" aria-pressed="true" title="Light theme" aria-label="Light theme"></button>
+                    <button class="theme-swatch swatch-dark" data-theme="dark" onclick="setTheme('dark')" aria-pressed="false" title="Dark theme" aria-label="Dark theme"></button>
+                    <button class="theme-swatch swatch-bloom" data-theme="bloom" onclick="setTheme('bloom')" aria-pressed="false" title="Bloom theme: soft pastels and flowers" aria-label="Bloom theme"></button>
+                </div>
             </div>
 
             <nav class="sidebar-nav">
@@ -286,7 +288,7 @@
                     </div>
                     <div class="shortcut-item">
                         <kbd>Ctrl + D</kbd>
-                        <span>Toggle dark mode</span>
+                        <span>Switch between dark and your light theme</span>
                     </div>
                     <div class="shortcut-item">
                         <kbd>?</kbd>
@@ -317,10 +319,10 @@
     </div>
 
     <!-- Scripts -->
-    <script src="vendor/sortablejs/Sortable.min.js?v=8"></script>
-    <script src="js/timer.js?v=8"></script>
-    <script src="js/planner.js?v=8"></script>
-    <script src="js/pwa.js?v=8"></script>
+    <script src="vendor/sortablejs/Sortable.min.js?v=9"></script>
+    <script src="js/timer.js?v=9"></script>
+    <script src="js/planner.js?v=9"></script>
+    <script src="js/pwa.js?v=9"></script>
 
     <!-- Toast notifications -->
     <div id="toastContainer" class="toast-container"></div>

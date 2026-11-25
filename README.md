@@ -29,6 +29,7 @@ For now: No accounts, no cloud sync, no subscriptions—just open the file and s
 - **🍅 Pomodoro Timer** - Built-in focus timer (25-min work / 5-min break)
 - **📊 Progress Tracking** - Real-time completion statistics
 - **🎨 Clean UI** - Minimalist monochrome design that stays out of your way
+- **🌸 Themes** - Light, Dark, or Bloom (soft pastels and flowers), picked from the swatches in the sidebar; **Ctrl + D** flips between dark and your light theme
 
 ### Technical Highlights
 - **No Build Step** - Pure HTML, CSS, and JavaScript; the only library (SortableJS) and the fonts are bundled locally
@@ -156,6 +157,7 @@ The design embraces **refined minimalism**:
 ## 🔮 Future Enhancements
 
 - [X] Dark mode toggle
+- [X] Themes (Light, Dark, Bloom)
 - [X] Data export (JSON/CSV)
 - [X] Drag-and-drop task reordering
 - [ ] Recurring tasks

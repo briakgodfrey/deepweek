@@ -293,39 +293,6 @@ body {
     font-weight: 400;
 }
 
-.theme-toggle {
-    position: absolute;
-    top: 40px;
-    right: 30px;
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--gray-300);
-    background: transparent;
-    border-radius: 8px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.2s var(--ease-out);
-}
-
-.theme-toggle:hover {
-    background: var(--gray-100);
-    border-color: var(--gray-400);
-}
-
-body.dark-mode .theme-toggle {
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .theme-toggle:hover {
-    background: var(--dark-surface-elevated);
-}
-
-.theme-icon {
-    font-size: 18px;
-}
-
 .sidebar-nav {
     flex: 1;
     padding: 20px 0;
@@ -2534,4 +2501,172 @@ body.dark-mode .day-card.off-day {
 
 body.dark-mode .day-pill.off-day:not(.active) {
     background: var(--dark-surface);
+}
+
+
+/* ===== THEME PICKER ===== */
+.theme-picker {
+    position: absolute;
+    top: 38px;
+    right: 26px;
+    display: flex;
+    gap: 8px;
+}
+
+.theme-swatch {
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid var(--gray-300);
+    cursor: pointer;
+    transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
+}
+
+.theme-swatch:hover {
+    transform: scale(1.1);
+}
+
+.theme-swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--white), 0 0 0 3.5px var(--black);
+}
+
+body.dark-mode .theme-swatch[aria-pressed="true"] {
+    box-shadow: 0 0 0 2px var(--dark-bg), 0 0 0 3.5px var(--dark-text);
+}
+
+.swatch-light {
+    background: #ffffff;
+}
+
+.swatch-dark {
+    background: #0f0f0f;
+    border-color: #0f0f0f;
+}
+
+body.dark-mode .swatch-dark {
+    border-color: var(--dark-border-light);
+}
+
+.swatch-bloom {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg transform='translate(0 0) rotate(0)'%3E%3Cg fill='%23FFFFFF'%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3.4' fill='%23F3C98A'/%3E%3C/g%3E%3C/svg%3E") center / 14px no-repeat, linear-gradient(135deg, #F7CBD9, #DCCDF2);
+    border-color: #EBD3DA;
+}
+
+/* ===== BLOOM THEME: soft pastels and flowers ===== */
+/* Light mode is built on these variables, so redefining them recolours the app */
+body.theme-bloom {
+    --black: #4B3A4F;
+    --gray-900: #55434F;
+    --gray-800: #6A5262;
+    --gray-700: #6F5A68;
+    --gray-600: #7A6473;
+    --gray-500: #7E6676;
+    --gray-400: #C4A9B6;
+    --gray-300: #EBD3DA;
+    --gray-200: #F3E2E6;
+    --gray-100: #FBEEF1;
+    --gray-50: #FFF6F7;
+    --white: #FFFDFC;
+    --accent: #D98BA5;
+    --bloom-rose: #F9D9E3;
+    --bloom-rose-edge: #EDB5C8;
+    --bloom-lavender: #E7DDF7;
+    --bloom-lavender-edge: #CDBDEB;
+    background: #FFF8F4 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260' viewBox='0 0 260 260'%3E%3Cg opacity='0.5'%3E%3Cellipse cx='52' cy='64' rx='7' ry='3' fill='%23CFE3CF' transform='rotate(-30 52 64)'/%3E%3Cellipse cx='30' cy='46' rx='7' ry='3' fill='%23CFE3CF' transform='rotate(40 30 46)'/%3E%3Cg transform='translate(40 52) rotate(10)'%3E%3Cg fill='%23F6C9D6'%3E%3Cellipse cx='0' cy='-8.7' rx='5.9' ry='8.7' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-8.7' rx='5.9' ry='8.7' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-8.7' rx='5.9' ry='8.7' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-8.7' rx='5.9' ry='8.7' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-8.7' rx='5.9' ry='8.7' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3.9' fill='%23F3D9A4'/%3E%3C/g%3E%3Cellipse cx='186' cy='150' rx='7' ry='3' fill='%23CFE3CF' transform='rotate(20 186 150)'/%3E%3Cellipse cx='206' cy='128' rx='7' ry='3' fill='%23CFE3CF' transform='rotate(-50 206 128)'/%3E%3Cg transform='translate(196 140) rotate(30)'%3E%3Cg fill='%23DCCDF2'%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3.4' fill='%23F3D9A4'/%3E%3C/g%3E%3Cg transform='translate(110 214) rotate(0)'%3E%3Cg fill='%23FAD6BE'%3E%3Cellipse cx='0' cy='-5.6' rx='3.8' ry='5.6' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-5.6' rx='3.8' ry='5.6' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-5.6' rx='3.8' ry='5.6' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-5.6' rx='3.8' ry='5.6' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-5.6' rx='3.8' ry='5.6' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.5' fill='%23F3D9A4'/%3E%3C/g%3E%3Cellipse cx='122' cy='222' rx='7' ry='3' fill='%23CFE3CF' transform='rotate(10 122 222)'/%3E%3Cg transform='translate(214 30) rotate(20)'%3E%3Cg fill='%23F6C9D6'%3E%3Cellipse cx='0' cy='-4.3' rx='2.9' ry='4.3' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-4.3' rx='2.9' ry='4.3' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-4.3' rx='2.9' ry='4.3' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-4.3' rx='2.9' ry='4.3' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-4.3' rx='2.9' ry='4.3' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='2.0' fill='%23F3D9A4'/%3E%3C/g%3E%3Cg transform='translate(96 118) rotate(0)'%3E%3Cg fill='%23D3E6F4'%3E%3Cellipse cx='0' cy='-3.1' rx='2.1' ry='3.1' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-3.1' rx='2.1' ry='3.1' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-3.1' rx='2.1' ry='3.1' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-3.1' rx='2.1' ry='3.1' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-3.1' rx='2.1' ry='3.1' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='1.4' fill='%23F3D9A4'/%3E%3C/g%3E%3Ccircle cx='150' cy='60' r='2' fill='%23EBC4D2'/%3E%3Ccircle cx='62' cy='160' r='2' fill='%23D9CDEE'/%3E%3Ccircle cx='240' cy='220' r='2' fill='%23F3D2BC'/%3E%3C/g%3E%3C/svg%3E") repeat;
+    background-size: 260px 260px;
+}
+
+body.theme-bloom .sidebar {
+    background: #FFFAF8;
+}
+
+body.theme-bloom .logo::before {
+    content: '';
+    display: inline-block;
+    width: 15px;
+    height: 15px;
+    margin-right: 7px;
+    vertical-align: -2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-12 -12 24 24'%3E%3Cg transform='translate(0 0) rotate(0)'%3E%3Cg fill='%23EFA7BE'%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(0)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(72)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(144)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(216)'/%3E%3Cellipse cx='0' cy='-7.4' rx='5.0' ry='7.4' transform='rotate(288)'/%3E%3C/g%3E%3Ccircle r='3.4' fill='%23F3C98A'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body.theme-bloom .day-card {
+    border-radius: 18px;
+    box-shadow: 0 2px 12px rgba(214, 150, 175, 0.12);
+}
+
+body.theme-bloom .day-card:hover {
+    box-shadow: 0 6px 20px rgba(214, 150, 175, 0.18);
+}
+
+body.theme-bloom .task-checkbox {
+    accent-color: var(--accent);
+}
+
+body.theme-bloom .progress-mini-fill {
+    background: linear-gradient(90deg, #F4B6C8, #CDB8EA);
+}
+
+body.theme-bloom .view-btn[aria-pressed="true"] {
+    background: var(--bloom-lavender);
+    color: var(--black);
+}
+
+body.theme-bloom .day-pill.active {
+    background: var(--bloom-rose);
+    border-color: var(--bloom-rose-edge);
+    color: var(--black);
+}
+
+body.theme-bloom .day-pill.active .day-pill-weekday,
+body.theme-bloom .day-pill.active .day-pill-count {
+    color: var(--gray-600);
+}
+
+body.theme-bloom .month-grid {
+    background: var(--white);
+}
+
+body.theme-bloom .month-cell.today .month-date {
+    background: #F4B6C8;
+    color: var(--black);
+}
+
+body.theme-bloom .month-task::before {
+    content: '✿ ';
+    color: #E7A3B9;
+}
+
+body.theme-bloom .month-task.done::before {
+    content: '❀ ';
+    color: var(--gray-400);
+}
+
+body.theme-bloom .calendar-scroll {
+    background: var(--white);
+}
+
+/* Calendar blocks: one pastel per section name */
+body.theme-bloom .cal-event {
+    color: var(--black);
+}
+
+body.theme-bloom .cal-event.tone-0 { background: var(--bloom-rose); border-color: var(--bloom-rose-edge); }
+body.theme-bloom .cal-event.tone-1 { background: var(--bloom-lavender); border-color: var(--bloom-lavender-edge); }
+body.theme-bloom .cal-event.tone-2 { background: #DCEEDC; border-color: #B6D8B8; }
+body.theme-bloom .cal-event.tone-3 { background: #FDE5D3; border-color: #F3C4A2; }
+body.theme-bloom .cal-event.tone-4 { background: #DCEBF7; border-color: #B4D0EA; }
+
+body.theme-bloom .cal-event.done {
+    background: var(--white);
+    border: 1px dashed var(--gray-400);
+    color: var(--gray-500);
+}
+
+/* Off days in the day strip: dashed cream, so they don't look selected */
+body.theme-bloom .day-pill.off-day:not(.active) {
+    background: var(--gray-50);
+    border-style: dashed;
+    border-color: var(--gray-400);
 }

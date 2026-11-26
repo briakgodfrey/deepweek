@@ -1306,10 +1306,19 @@ function toggleSubtask(dayId, sectionId, taskId, subtaskId, completed) {
     const subtask = task && task.subtasks.find(s => s.id === subtaskId);
     if (!subtask) return;
     subtask.completed = completed;
+    const wasCompleted = task.completed;
     task.completed = task.subtasks.every(s => s.completed);
     saveData();
     renderDays();
     updateProgress();
+    if (completed) {
+        // Finishing the last step finishes the task, which gets the task's note
+        if (task.completed && !wasCompleted) {
+            playCheckOffSound(getCurrentWeek().days.find(d => d.id === dayId));
+        } else {
+            playSubtaskSound(task);
+        }
+    }
 }
 
 function deleteSubtask(dayId, sectionId, taskId, subtaskId) {
@@ -1415,6 +1424,7 @@ function toggleTask(dayId, sectionId, taskId, completed) {
     saveData();
     renderDays();
     updateProgress();
+    if (completed) playCheckOffSound(day);
 }
 
 function deleteTask(dayId, sectionId, taskId) {
@@ -1593,13 +1603,15 @@ window.addEventListener('click', (e) => {
     }
 });
 
-// Themes: Light (the default), Dark, and Bloom (soft pastel with flowers)
-const THEMES = ['light', 'dark', 'bloom'];
-const THEME_BAR_COLORS = { light: '#ffffff', dark: '#0f0f0f', bloom: '#fff8f4' };
+// Themes: Light (the default), Dark, Bloom (soft pastel with flowers) and
+// Piano (ivory and ebony, with optional piano notes when you check things off)
+const THEMES = ['light', 'dark', 'bloom', 'piano'];
+const THEME_BAR_COLORS = { light: '#ffffff', dark: '#0f0f0f', bloom: '#fff8f4', piano: '#fbf8f1' };
 
 function currentTheme() {
     if (document.body.classList.contains('dark-mode')) return 'dark';
     if (document.body.classList.contains('theme-bloom')) return 'bloom';
+    if (document.body.classList.contains('theme-piano')) return 'piano';
     return 'light';
 }
 
@@ -1607,6 +1619,7 @@ function setTheme(theme) {
     if (!THEMES.includes(theme)) theme = 'light';
     document.body.classList.toggle('dark-mode', theme === 'dark');
     document.body.classList.toggle('theme-bloom', theme === 'bloom');
+    document.body.classList.toggle('theme-piano', theme === 'piano');
     storageSet('theme', theme);
     // Remember the last light theme so Ctrl + D can return to it
     if (theme !== 'dark') storageSet('lightTheme', theme);
@@ -1617,6 +1630,7 @@ function setTheme(theme) {
     document.querySelectorAll('.theme-swatch').forEach(swatch => {
         swatch.setAttribute('aria-pressed', String(swatch.dataset.theme === theme));
     });
+    updateSoundToggle();
 }
 
 // Ctrl + D: switch between dark and the last light theme
@@ -1629,6 +1643,89 @@ function loadTheme() {
     // Before themes existed, only a dark mode on/off setting was saved
     if (!THEMES.includes(theme)) theme = storageGet('darkMode') === 'enabled' ? 'dark' : 'light';
     setTheme(theme);
+}
+
+// Piano sounds: a soft note when a task is checked off, climbing a pentatonic
+// scale as more of the day gets done, and a short arpeggio when the day is
+// finished. Only in the Piano theme, and only while the sound switch is on.
+// Synthesized in the browser, so there are no audio files and it works offline.
+const PIANO_SCALE = [523.25, 587.33, 659.25, 783.99, 880.0, 1046.5, 1174.66, 1318.51]; // C5 D5 E5 G5 A5 C6 D6 E6
+let audioContext = null;
+
+function pianoSoundOn() {
+    return currentTheme() === 'piano' && storageGet('pianoSound') !== 'off';
+}
+
+function playPianoNote(frequency, { delay = 0, volume = 0.16, length = 1.8 } = {}) {
+    try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        audioContext = audioContext || new AudioCtx();
+        if (audioContext.state === 'suspended') audioContext.resume();
+        const start = audioContext.currentTime + delay;
+
+        // Quick attack, long fade, and a filter that darkens the tone as it rings
+        const output = audioContext.createGain();
+        output.gain.setValueAtTime(0.0001, start);
+        output.gain.exponentialRampToValueAtTime(volume, start + 0.012);
+        output.gain.exponentialRampToValueAtTime(0.0001, start + length);
+        const filter = audioContext.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(frequency * 6, start);
+        filter.frequency.exponentialRampToValueAtTime(frequency * 1.5, start + length);
+        filter.connect(output);
+        output.connect(audioContext.destination);
+
+        // A few slightly stretched overtones that fade faster than the fundamental
+        [[1, 1], [2, 0.42], [3, 0.18], [4, 0.08]].forEach(([harmonic, amount]) => {
+            const oscillator = audioContext.createOscillator();
+            oscillator.frequency.value = frequency * harmonic * (1 + (harmonic - 1) * 0.0008);
+            const gain = audioContext.createGain();
+            gain.gain.setValueAtTime(amount, start);
+            gain.gain.exponentialRampToValueAtTime(0.0001, start + length / harmonic);
+            oscillator.connect(gain);
+            gain.connect(filter);
+            oscillator.start(start);
+            oscillator.stop(start + length);
+        });
+    } catch (error) {
+        // No audio available: stay silent
+    }
+}
+
+function playCheckOffSound(day) {
+    if (!pianoSoundOn() || !day) return;
+    const tasks = allTasks(day);
+    const done = tasks.filter(t => t.completed).length;
+    if (tasks.length && done === tasks.length) {
+        // The whole day is done: C, E, G, C
+        [0, 2, 3, 5].forEach((note, i) => playPianoNote(PIANO_SCALE[note], { delay: i * 0.12, volume: 0.14 }));
+    } else {
+        playPianoNote(PIANO_SCALE[Math.max(0, done - 1) % PIANO_SCALE.length]);
+    }
+}
+
+function playSubtaskSound(task) {
+    if (!pianoSoundOn()) return;
+    const done = task.subtasks.filter(s => s.completed).length;
+    playPianoNote(PIANO_SCALE[Math.max(0, done - 1) % PIANO_SCALE.length], { volume: 0.09, length: 1.2 });
+}
+
+function updateSoundToggle() {
+    const toggle = document.getElementById('soundToggle');
+    if (!toggle) return;
+    const on = storageGet('pianoSound') !== 'off';
+    toggle.hidden = currentTheme() !== 'piano';
+    toggle.setAttribute('aria-pressed', String(on));
+    toggle.textContent = on ? '♪ Sound on' : '♪ Sound off';
+    toggle.title = on ? 'Turn off piano notes' : 'Play a piano note when you check off a task';
+}
+
+function togglePianoSound() {
+    const turningOn = storageGet('pianoSound') === 'off';
+    storageSet('pianoSound', turningOn ? 'on' : 'off');
+    updateSoundToggle();
+    if (turningOn) playPianoNote(PIANO_SCALE[0]);
 }
 
 // Help Modal

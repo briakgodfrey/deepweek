@@ -2732,6 +2732,7 @@ body.theme-bloom .day-pill.off-day:not(.active) {
     background: var(--gray-50);
     border-style: dashed;
     border-color: var(--gray-400);
+}
 
 /* ===== REMINDERS ===== */
 .reminder-task-name {
@@ -2958,4 +2959,128 @@ body.dark-mode .reminder-note {
         max-width: none;
     }
 
+}
+
+
+/* ===== PIANO THEME: ivory and ebony ===== */
+.swatch-piano {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 22'%3E%3Crect width='22' height='22' fill='%23FFFDF8'/%3E%3Cline x1='7.3' y1='0' x2='7.3' y2='22' stroke='%23BDB29C'/%3E%3Cline x1='14.6' y1='0' x2='14.6' y2='22' stroke='%23BDB29C'/%3E%3Crect x='4.8' y='0' width='5' height='12' fill='%231C1A17'/%3E%3Crect x='12.1' y='0' width='5' height='12' fill='%231C1A17'/%3E%3C/svg%3E") center / cover no-repeat;
+    border-color: #BDB29C;
+}
+
+body.theme-piano {
+    --black: #1C1A17;
+    --gray-900: #24211D;
+    --gray-800: #33302B;
+    --gray-700: #46423C;
+    --gray-600: #5A544B;
+    --gray-500: #6A6358;
+    --gray-400: #A99F8C;
+    --gray-300: #DDD5C5;
+    --gray-200: #EAE4D7;
+    --gray-100: #F3EEE3;
+    --gray-50: #F9F6EF;
+    --white: #FFFDF8;
+    --accent: #9A7633;
+    --piano-keys: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='20' viewBox='0 0 98 20'%3E%3Crect width='98' height='20' fill='%23FFFDF8'/%3E%3Cline x1='14' y1='0' x2='14' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='28' y1='0' x2='28' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='42' y1='0' x2='42' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='56' y1='0' x2='56' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='70' y1='0' x2='70' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='84' y1='0' x2='84' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Crect x='9.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='23.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='51.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='65.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='79.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Cline x1='0' y1='19.5' x2='98' y2='19.5' stroke='%23CFC6B4'/%3E%3C/svg%3E");
+    background: #FBF8F1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='170' viewBox='0 0 420 170'%3E%3Cline x1='0' y1='50' x2='420' y2='50' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='59' x2='420' y2='59' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='68' x2='420' y2='68' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='77' x2='420' y2='77' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='86' x2='420' y2='86' stroke='%23E6DECD' stroke-width='1'/%3E%3Cg opacity='0.55'%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='70' cy='77' rx='4.6' ry='3.3' transform='rotate(-20 70 77)' stroke='none'/%3E%3Cline x1='74' y1='76' x2='74' y2='53' stroke-width='1.4'/%3E%3Cpath d='M74 53 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='110' cy='64' rx='4.6' ry='3.3' transform='rotate(-20 110 64)' stroke='none'/%3E%3Cline x1='114' y1='63' x2='114' y2='40' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='260' cy='82' rx='4.6' ry='3.3' transform='rotate(-20 260 82)' stroke='none'/%3E%3Cline x1='264' y1='81' x2='264' y2='58' stroke-width='1.4'/%3E%3Cpath d='M264 58 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='300' cy='59' rx='4.6' ry='3.3' transform='rotate(-20 300 59)' stroke='none'/%3E%3Cline x1='304' y1='58' x2='304' y2='35' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='338' cy='68' rx='4.6' ry='3.3' transform='rotate(-20 338 68)' stroke='none'/%3E%3Cline x1='342' y1='67' x2='342' y2='44' stroke-width='1.4'/%3E%3Cpath d='M342 44 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+    background-size: 420px 170px;
+}
+
+body.theme-piano .sidebar {
+    background: #FFFDF8;
+}
+
+/* A keyboard runs along the top of the sidebar and of every day card */
+body.theme-piano .sidebar::before {
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    height: 18px;
+    background: var(--piano-keys) left top / auto 18px repeat-x;
+    border-bottom: 1px solid var(--gray-300);
+}
+
+body.theme-piano .day-card::before {
+    content: '';
+    display: block;
+    height: 16px;
+    background: var(--piano-keys) left top / auto 16px repeat-x;
+    border-bottom: 1px solid var(--gray-300);
+}
+
+body.theme-piano .logo::before {
+    content: '';
+    display: inline-block;
+    width: 12px;
+    height: 15px;
+    margin-right: 7px;
+    vertical-align: -2px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 24'%3E%3Cg fill='%231C1A17' stroke='%231C1A17'%3E%3Cellipse cx='6' cy='19' rx='4.6' ry='3.3' transform='rotate(-20 6 19)' stroke='none'/%3E%3Cline x1='10' y1='18' x2='10' y2='-5' stroke-width='1.4'/%3E%3Cpath d='M10 -5 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body.theme-piano .task-checkbox {
+    accent-color: var(--accent);
+}
+
+body.theme-piano .progress-mini-fill {
+    background: linear-gradient(90deg, #C9A45C, var(--accent));
+}
+
+body.theme-piano .month-grid,
+body.theme-piano .calendar-scroll {
+    background: var(--white);
+}
+
+body.theme-piano .month-task::before {
+    content: '♪ ';
+    color: var(--accent);
+}
+
+body.theme-piano .month-task.done::before {
+    content: '♫ ';
+    color: var(--gray-400);
+}
+
+/* Calendar blocks in piano finishes: ebony, walnut, ivory, mahogany and gold */
+body.theme-piano .cal-event.tone-0 { background: #1C1A17; border-color: #1C1A17; color: #FFFDF8; }
+body.theme-piano .cal-event.tone-1 { background: #5B4636; border-color: #5B4636; color: #FFFDF8; }
+body.theme-piano .cal-event.tone-2 { background: #FFFDF8; border-color: #1C1A17; color: #1C1A17; }
+body.theme-piano .cal-event.tone-3 { background: #7A3E2E; border-color: #7A3E2E; color: #FFFDF8; }
+body.theme-piano .cal-event.tone-4 { background: #EADBB4; border-color: #C9A45C; color: #1C1A17; }
+
+body.theme-piano .cal-event.done {
+    background: var(--gray-50);
+    border: 1px dashed var(--gray-400);
+    color: var(--gray-500);
+}
+
+/* Sound switch: only shown in the Piano theme */
+.sound-toggle {
+    margin-top: 12px;
+    padding: 5px 12px;
+    border: 1px solid var(--gray-300);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--black);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.2s var(--ease-out);
+}
+
+.sound-toggle[hidden] {
+    display: none;
+}
+
+.sound-toggle:hover {
+    border-color: var(--black);
+}
+
+.sound-toggle[aria-pressed="false"] {
+    color: var(--gray-500);
+    border-style: dashed;
 }

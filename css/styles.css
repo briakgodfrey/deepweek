@@ -2652,3 +2652,13 @@ body.theme-piano .cal-event.done {
         scroll-behavior: auto !important;
     }
 }
+
+/* ===== KEYBOARD FOCUS ===== */
+/* One visible focus ring for every control, drawn with the theme's text color */
+button:focus-visible,
+a:focus-visible,
+.task-time:focus-within,
+.task-estimate:focus-within {
+    outline: 2px solid var(--black);
+    outline-offset: 2px;
+}

@@ -3117,3 +3117,14 @@ body.dark-mode .setting-check {
 body.dark-mode .setting-check input {
     accent-color: var(--dark-text);
 }
+
+.setting-hint {
+    margin: 6px 0 0 28px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--gray-500);
+}
+
+body.dark-mode .setting-hint {
+    color: var(--dark-text-muted);
+}

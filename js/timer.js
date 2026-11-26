@@ -6,7 +6,8 @@ let timerSettings = {
     longBreak: 15,
     pomosUntilLongBreak: 4,
     completedPomos: 0,
-    sound: true
+    sound: true,
+    autoStartBreaks: false
 };
 let timerSeconds = timerSettings.focusLength * 60;
 let timerMode = 'focus'; // 'focus', 'shortBreak', 'longBreak'
@@ -78,8 +79,19 @@ function finishSession() {
 
     playTimerChime(timerMode);
 
-    // Notification (sendSystemNotification also works on Android and installed iPhone apps)
-    sendSystemNotification(timerMode === 'focus' ? 'Break is over!' : 'Time to focus!', {
+    // Optionally roll straight into the break; otherwise wait for Start
+    const breakStarted = timerMode !== 'focus' && timerSettings.autoStartBreaks;
+    if (breakStarted) startTimer();
+
+    // Notification (sendSystemNotification also works on Android and installed iPhone apps).
+    // timerMode is already the next session here.
+    const breakMinutes = Math.round(timerSeconds / 60);
+    const message = timerMode === 'focus'
+        ? 'Break is over. Time to focus!'
+        : breakStarted
+            ? `Focus session done. Your ${breakMinutes}-minute break has started.`
+            : 'Focus session done. Time for a break!';
+    sendSystemNotification(message, {
         tag: 'focus-timer',
         icon: 'assets/icons/icon-192.png'
     });
@@ -125,6 +137,7 @@ function openTimerSettings() {
     document.getElementById('longBreakInput').value = timerSettings.longBreak;
     document.getElementById('pomosInput').value = timerSettings.pomosUntilLongBreak;
     document.getElementById('timerSoundInput').checked = timerSettings.sound !== false;
+    document.getElementById('autoStartBreaksInput').checked = timerSettings.autoStartBreaks === true;
     document.getElementById('timerSettingsModal').classList.add('active');
 }
 
@@ -152,6 +165,7 @@ function saveTimerSettings() {
     timerSettings.longBreak = longBreak;
     timerSettings.pomosUntilLongBreak = pomos;
     timerSettings.sound = document.getElementById('timerSoundInput').checked;
+    timerSettings.autoStartBreaks = document.getElementById('autoStartBreaksInput').checked;
     
     // Save to localStorage
     try {
@@ -189,6 +203,7 @@ function loadTimerSettings() {
         if (positiveInt(saved[key])) timerSettings[key] = saved[key];
     });
     if (typeof saved.sound === 'boolean') timerSettings.sound = saved.sound;
+    if (typeof saved.autoStartBreaks === 'boolean') timerSettings.autoStartBreaks = saved.autoStartBreaks;
     if (Number.isInteger(saved.completedPomos) && saved.completedPomos >= 0) {
         timerSettings.completedPomos = saved.completedPomos;
     }

@@ -31,213 +31,27 @@
     --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
     
-    /* Dark mode colors - softer, more refined */
-    --dark-bg: #0f0f0f;
-    --dark-surface: #1a1a1a;
-    --dark-surface-elevated: #252525;
-    --dark-border: #2a2a2a;
-    --dark-border-light: #353535;
-    --dark-text: #ffffff;
-    --dark-text-secondary: #c4c4c4;
-    --dark-text-muted: #a0a0a0;
 }
 
-/* Dark mode overrides */
+/* ===== DARK THEME ===== */
+/* Like Bloom and Piano, dark mode redefines the shared color tokens,
+   so every component picks it up without its own dark-mode rule */
 body.dark-mode {
-    background: var(--dark-bg);
-    color: var(--dark-text);
-}
-
-body.dark-mode .sidebar {
-    background: var(--dark-bg);
-    border-right-color: var(--dark-border);
-    box-shadow: none;
-}
-
-body.dark-mode .sidebar-header {
-    border-bottom-color: var(--dark-border);
-}
-
-body.dark-mode .logo,
-body.dark-mode .week-btn,
-body.dark-mode .day-name-input,
-body.dark-mode .section-title-input,
-body.dark-mode .task-text,
-body.dark-mode .page-title,
-body.dark-mode .modal-header,
-body.dark-mode .notes-title {
-    color: var(--dark-text);
-}
-
-body.dark-mode .tagline,
-body.dark-mode .page-subtitle,
-body.dark-mode .nav-label,
-body.dark-mode .timer-label,
-body.dark-mode .data-label,
-body.dark-mode .modal-message {
-    color: var(--dark-text-muted);
-}
-
-body.dark-mode .week-item:hover .week-btn,
-body.dark-mode .week-item.active .week-btn {
-    background: transparent;
-    color: var(--dark-text);
-}
-
-body.dark-mode .add-week-btn,
-body.dark-mode .timer-btn,
-body.dark-mode .data-btn,
-body.dark-mode .icon-btn,
-body.dark-mode .week-action-btn,
-body.dark-mode .task-delete,
-body.dark-mode .task-time,
-body.dark-mode .task-estimate {
-    border-color: var(--dark-border);
-    color: var(--dark-text);
-    background: var(--dark-bg);
-}
-
-body.dark-mode .add-week-btn:hover,
-body.dark-mode .timer-btn:hover,
-body.dark-mode .data-btn:hover,
-body.dark-mode .icon-btn:hover,
-body.dark-mode .week-action-btn:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-    border-color: var(--dark-text);
-}
-
-body.dark-mode .task-delete:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-    border-color: var(--dark-text);
-}
-
-body.dark-mode .day-card {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-    box-shadow: none;
-}
-
-body.dark-mode .day-card:hover {
-    border-color: var(--dark-border-light);
-    box-shadow: none;
-}
-
-body.dark-mode .day-card-header {
-    border-bottom-color: var(--dark-border);
-}
-
-body.dark-mode .work-schedule-badge {
-    background: var(--dark-bg);
-    color: var(--dark-text);
-    border: 1px solid var(--dark-text);
-}
-
-body.dark-mode .work-schedule-badge:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-    border-color: var(--dark-text);
-}
-
-body.dark-mode .task-item {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .task-item:hover {
-    border-color: var(--dark-border-light);
-    background: var(--dark-bg);
-    box-shadow: none;
-}
-
-body.dark-mode .add-section-btn {
-    border-color: var(--dark-border);
-    color: var(--dark-text-muted);
-}
-
-body.dark-mode .add-section-btn:hover {
-    background: var(--dark-surface);
-    color: var(--dark-text);
-}
-
-body.dark-mode .notes-section {
-    border-top-color: var(--dark-border);
-}
-
-body.dark-mode .modal-content {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
-}
-
-body.dark-mode .modal-input,
-body.dark-mode .notes-textarea {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-    color: var(--dark-text);
-}
-
-body.dark-mode .modal-input:focus,
-body.dark-mode .notes-textarea:focus {
-    border-color: var(--dark-text);
-    background: var(--dark-bg);
-}
-
-/* Primary buttons flip to white so they stand out on the dark dialog */
-body.dark-mode .modal-btn.primary,
-body.dark-mode .modal-btn.primary.danger {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-}
-
-body.dark-mode .modal-btn.primary:hover,
-body.dark-mode .modal-btn.primary.danger:hover {
-    background: var(--dark-text-secondary);
-}
-
-body.dark-mode .modal-btn.secondary {
-    background: var(--dark-bg);
-    color: var(--dark-text);
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .modal-btn.secondary:hover {
-    background: var(--dark-surface);
-    border-color: var(--dark-border-light);
-}
-
-body.dark-mode .progress-mini-bar {
+    --black: #ffffff;
+    --gray-900: #f0f0f0;
+    --gray-800: #e0e0e0;
+    --gray-700: #c4c4c4;
+    --gray-600: #b0b0b0;
+    --gray-500: #a0a0a0;
+    --gray-400: #6b6b6b;
+    --gray-300: #353535;
+    --gray-200: #2a2a2a;
+    --gray-100: #1a1a1a;
+    --gray-50: #151515;
+    --white: #0f0f0f;
+    --accent: #ffffff;
     background: var(--white);
-}
-
-body.dark-mode .timer-display {
-    color: var(--dark-text);
-}
-
-body.dark-mode .pomodoro-section,
-body.dark-mode .sidebar-footer,
-body.dark-mode .sidebar-header {
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .data-controls {
-    border-top-color: var(--dark-border);
-}
-
-body.dark-mode .main-content {
-    background: var(--dark-bg);
-}
-
-body.dark-mode .content-header {
-    background: transparent;
-}
-
-body.dark-mode .day-card-body {
-    background: var(--dark-bg);
-}
-body.dark-mode .stat-mini-number {
-    color: var(--white);
+    color: var(--black);
 }
 
 * {
@@ -418,18 +232,6 @@ body {
     border-color: var(--gray-800);
 }
 
-body.dark-mode .week-action-btn {
-    border-color: var(--dark-border);
-    background: transparent;
-    color: var(--dark-text);
-}
-
-body.dark-mode .week-action-btn:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-    border-color: var(--dark-text);
-}
-
 .add-week-btn {
     margin: 0 30px;
     padding: 12px 20px;
@@ -543,15 +345,6 @@ body.dark-mode .week-action-btn:hover {
     border-color: var(--gray-400);
 }
 
-body.dark-mode .timer-settings-btn {
-    border-color: var(--dark-border);
-    color: var(--dark-text);
-}
-
-body.dark-mode .timer-settings-btn:hover {
-    background: var(--dark-surface-elevated);
-}
-
 .setting-group {
     margin-bottom: 20px;
 }
@@ -569,10 +362,6 @@ body.dark-mode .timer-settings-btn:hover {
     text-transform: uppercase;
     letter-spacing: 0.5px;
     font-family: var(--font-mono);
-}
-
-body.dark-mode .setting-label {
-    color: var(--dark-text-muted);
 }
 
 /* ===== SIDEBAR FOOTER ===== */
@@ -952,14 +741,6 @@ body.dark-mode .setting-label {
     transform: rotate(2deg);
 }
 
-body.dark-mode .task-drag-handle {
-    color: var(--dark-text);
-}
-
-body.dark-mode .task-drag-handle:hover {
-    color: var(--white);
-}
-
 .task-item.completed {
     opacity: 0.5;
 }
@@ -1103,22 +884,6 @@ body.dark-mode .task-drag-handle:hover {
 .task-reminder.invalid {
     border-style: dashed;
     border-color: var(--gray-500);
-}
-
-body.dark-mode .task-reminder {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-    color: var(--dark-text);
-}
-
-body.dark-mode .task-reminder:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-    border-color: var(--dark-text);
-}
-
-body.dark-mode .task-reminder.invalid {
-    border-color: var(--dark-text-muted);
 }
 
 .task-delete {
@@ -1383,13 +1148,6 @@ body.dark-mode .task-reminder.invalid {
     background: var(--black);
 }
 
-/* Lift toasts off the near-black page in dark mode */
-body.dark-mode .toast {
-    background: var(--dark-surface-elevated);
-    border: 1px solid var(--dark-border-light);
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
-}
-
 .toast.error {
     background: var(--gray-800);
 }
@@ -1504,17 +1262,6 @@ body.dark-mode .toast {
     transform: scale(1.05);
 }
 
-body.dark-mode .help-btn {
-    background: var(--dark-bg);
-    border-color: var(--dark-text);
-    color: var(--dark-text);
-}
-
-body.dark-mode .help-btn:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-}
-
 /* ===== KEYBOARD SHORTCUTS MODAL ===== */
 .shortcut-section {
     margin-bottom: 30px;
@@ -1566,25 +1313,6 @@ kbd {
     color: var(--gray-700);
 }
 
-body.dark-mode .shortcut-category {
-    color: var(--gray-400);
-}
-
-body.dark-mode .shortcut-item {
-    border-bottom-color: rgba(255, 255, 255, 0.1);
-}
-
-body.dark-mode kbd {
-    background: var(--dark-bg);
-    border-color: var(--dark-text);
-    color: var(--dark-text);
-    box-shadow: 0 2px 0 rgba(255, 255, 255, 0.2);
-}
-
-body.dark-mode .shortcut-item span {
-    color: var(--dark-text);
-}
-
 /* ===== VIEW SWITCHER ===== */
 .content-header {
     flex-wrap: wrap;
@@ -1631,25 +1359,6 @@ body.dark-mode .shortcut-item span {
     color: var(--white);
 }
 
-body.dark-mode .view-switcher {
-    background: var(--dark-bg);
-    border-color: var(--dark-border-light);
-}
-
-body.dark-mode .view-btn {
-    color: var(--dark-text-muted);
-}
-
-body.dark-mode .view-btn:hover {
-    color: var(--dark-text);
-    background: var(--dark-surface);
-}
-
-body.dark-mode .view-btn[aria-pressed="true"] {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-}
-
 .view-toolbar {
     display: flex;
     gap: 8px;
@@ -1658,10 +1367,6 @@ body.dark-mode .view-btn[aria-pressed="true"] {
 .view-hint {
     font-size: var(--text-base);
     color: var(--gray-500);
-}
-
-body.dark-mode .view-hint {
-    color: var(--dark-text-muted);
 }
 
 /* ===== DAY VIEW ===== */
@@ -1738,24 +1443,6 @@ body.dark-mode .view-hint {
 .day-pill.active .day-pill-weekday,
 .day-pill.active .day-pill-count {
     color: var(--gray-300);
-}
-
-body.dark-mode .day-strip-arrow,
-body.dark-mode .day-pill {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-    color: var(--dark-text);
-}
-
-body.dark-mode .day-pill.active {
-    background: var(--dark-text);
-    border-color: var(--dark-text);
-    color: var(--dark-bg);
-}
-
-body.dark-mode .day-pill.active .day-pill-weekday,
-body.dark-mode .day-pill.active .day-pill-count {
-    color: var(--gray-600);
 }
 
 .day-card-focus .day-name-input {
@@ -1891,44 +1578,6 @@ body.dark-mode .day-pill.active .day-pill-count {
     font-family: var(--font-mono);
     font-size: var(--text-2xs);
     color: var(--gray-500);
-}
-
-body.dark-mode .month-grid,
-body.dark-mode .month-weekday,
-body.dark-mode .month-cell {
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .month-weekday {
-    background: var(--dark-surface);
-    color: var(--dark-text-muted);
-}
-
-body.dark-mode .month-cell {
-    background: var(--dark-bg);
-    color: var(--dark-text);
-}
-
-body.dark-mode .month-cell:hover,
-body.dark-mode .month-cell.unplanned {
-    background: var(--dark-surface);
-}
-
-body.dark-mode .month-cell.unplanned:hover {
-    background: var(--dark-surface-elevated);
-}
-
-body.dark-mode .month-cell.off-day {
-    background: linear-gradient(135deg, var(--dark-surface) 0%, var(--dark-bg) 100%);
-}
-
-body.dark-mode .month-cell.outside {
-    color: var(--gray-600);
-}
-
-body.dark-mode .month-cell.today .month-date {
-    background: var(--dark-text);
-    color: var(--dark-bg);
 }
 
 /* ===== CALENDAR VIEW (time grid) ===== */
@@ -2118,49 +1767,6 @@ body.dark-mode .month-cell.today .month-date {
     overflow: visible;
 }
 
-body.dark-mode .calendar-scroll,
-body.dark-mode .cal-corner,
-body.dark-mode .cal-day-head,
-body.dark-mode .cal-day-body {
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .cal-corner,
-body.dark-mode .cal-day-head {
-    background: var(--dark-surface);
-    color: var(--dark-text);
-}
-
-body.dark-mode .cal-day-head:hover {
-    background: var(--dark-surface-elevated);
-}
-
-body.dark-mode .cal-day-body {
-    background-image: repeating-linear-gradient(
-        to bottom,
-        var(--dark-border) 0,
-        var(--dark-border) 1px,
-        transparent 1px,
-        transparent 56px
-    );
-}
-
-body.dark-mode .cal-day-body.off-day {
-    background-color: var(--dark-surface);
-}
-
-body.dark-mode .cal-event {
-    background: var(--dark-text);
-    border-color: var(--dark-text);
-    color: var(--dark-bg);
-}
-
-body.dark-mode .cal-event.done {
-    background: var(--dark-bg);
-    border-color: var(--dark-border-light);
-    color: var(--dark-text-muted);
-}
-
 /* ===== SUBTASKS ===== */
 .task-block {
     display: grid;
@@ -2240,28 +1846,6 @@ body.dark-mode .cal-event.done {
     width: 24px;
     height: 24px;
     font-size: var(--text-base);
-}
-
-body.dark-mode .subtask-list {
-    border-left-color: var(--dark-border-light);
-}
-
-body.dark-mode .subtask-item {
-    background: var(--dark-bg);
-    border-color: var(--dark-border);
-}
-
-body.dark-mode .subtask-text {
-    color: var(--dark-text);
-}
-
-body.dark-mode .subtask-text:focus {
-    outline-color: var(--dark-text);
-}
-
-body.dark-mode .subtask-drag-handle,
-body.dark-mode .subtask-count {
-    color: var(--dark-text-muted);
 }
 
 /* ===== NEW VIEWS: SMALL SCREENS ===== */
@@ -2371,16 +1955,6 @@ body.dark-mode .subtask-count {
     color: var(--white);
 }
 
-body.dark-mode .help-close-btn {
-    border-color: var(--dark-border-light);
-    color: var(--dark-text);
-}
-
-body.dark-mode .help-close-btn:hover {
-    background: var(--dark-text);
-    color: var(--dark-bg);
-}
-
 .shortcut-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -2439,12 +2013,6 @@ body.dark-mode .help-close-btn:hover {
 
 .sidebar-backdrop {
     display: none;
-}
-
-body.dark-mode .menu-btn {
-    background: var(--dark-bg);
-    border-color: var(--dark-border-light);
-    color: var(--dark-text);
 }
 
 .header-text {
@@ -2548,33 +2116,8 @@ body.dark-mode .menu-btn {
     color: var(--black);
 }
 
-body.dark-mode .off-day-toggle {
-    border-color: var(--dark-border-light);
-    color: var(--dark-text-muted);
-}
-
-body.dark-mode .off-day-toggle:hover {
-    border-color: var(--dark-text);
-    color: var(--dark-text);
-}
-
-body.dark-mode .off-day-toggle[aria-pressed="true"] {
-    background: var(--dark-surface-elevated);
-    border-color: var(--dark-border-light);
-    color: var(--dark-text);
-}
-
-/* Off days were invisible in dark mode: the dark card background won */
-body.dark-mode .day-card.off-day {
-    background: linear-gradient(135deg, var(--dark-surface) 0%, var(--dark-bg) 100%);
-}
-
 .day-pill.off-day:not(.active) {
     background: var(--gray-100);
-}
-
-body.dark-mode .day-pill.off-day:not(.active) {
-    background: var(--dark-surface);
 }
 
 
@@ -2605,10 +2148,6 @@ body.dark-mode .day-pill.off-day:not(.active) {
     box-shadow: 0 0 0 2px var(--white), 0 0 0 3.5px var(--black);
 }
 
-body.dark-mode .theme-swatch[aria-pressed="true"] {
-    box-shadow: 0 0 0 2px var(--dark-bg), 0 0 0 3.5px var(--dark-text);
-}
-
 .swatch-light {
     background: #ffffff;
 }
@@ -2619,7 +2158,7 @@ body.dark-mode .theme-swatch[aria-pressed="true"] {
 }
 
 body.dark-mode .swatch-dark {
-    border-color: var(--dark-border-light);
+    border-color: var(--gray-300);
 }
 
 .swatch-bloom {
@@ -2752,10 +2291,6 @@ body.theme-bloom .day-pill.off-day:not(.active) {
     overflow-wrap: anywhere;
 }
 
-body.dark-mode .reminder-task-name {
-    color: var(--dark-text);
-}
-
 .reminder-fields {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -2774,11 +2309,6 @@ select.modal-input {
     cursor: pointer;
 }
 
-body.dark-mode select.modal-input,
-body.dark-mode input[type="time"].modal-input {
-    color-scheme: dark;
-}
-
 .reminder-preview {
     margin: 16px 0 0;
     font-size: var(--text-base);
@@ -2790,14 +2320,6 @@ body.dark-mode input[type="time"].modal-input {
 .reminder-preview.warning {
     color: var(--gray-600);
     font-weight: 500;
-}
-
-body.dark-mode .reminder-preview {
-    color: var(--dark-text);
-}
-
-body.dark-mode .reminder-preview.warning {
-    color: var(--dark-text-secondary);
 }
 
 .reminder-permission {
@@ -2821,16 +2343,6 @@ body.dark-mode .reminder-preview.warning {
 .reminder-note {
     font-size: var(--text-sm);
     color: var(--gray-500);
-}
-
-body.dark-mode .reminder-permission {
-    background: var(--dark-surface);
-    border-color: var(--dark-border);
-    color: var(--dark-text-secondary);
-}
-
-body.dark-mode .reminder-note {
-    color: var(--dark-text-muted);
 }
 
 /* Remove sits on the left, away from Save */
@@ -3121,23 +2633,11 @@ body.theme-piano .cal-event.done {
     cursor: pointer;
 }
 
-body.dark-mode .setting-check {
-    color: var(--dark-text);
-}
-
-body.dark-mode .setting-check input {
-    accent-color: var(--dark-text);
-}
-
 .setting-hint {
     margin: 6px 0 0 28px;
     font-size: var(--text-sm);
     line-height: 1.5;
     color: var(--gray-500);
-}
-
-body.dark-mode .setting-hint {
-    color: var(--dark-text-muted);
 }
 
 /* ===== REDUCED MOTION ===== */

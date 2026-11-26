@@ -16,6 +16,17 @@
     
     --font-display: 'Manrope', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
+
+    /* Type scale: every font size in the app comes from these steps */
+    --text-2xs: 10px;     /* mono labels, counts, small buttons */
+    --text-xs: 11px;      /* buttons, weekday labels, keyboard keys */
+    --text-sm: 12px;      /* hints, small labels, compact UI text */
+    --text-base: 14px;    /* task text, inputs, body copy */
+    --text-md: 16px;      /* section titles */
+    --text-lg: 20px;      /* day names on mobile, dates, numbers */
+    --text-xl: 24px;      /* day names, modal titles */
+    --text-2xl: 32px;     /* timer, focused day, page title on small screens */
+    --text-display: 42px; /* page title */
     
     --ease-out: cubic-bezier(0.33, 1, 0.68, 1);
     --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
@@ -291,7 +302,7 @@ body {
 
 .logo {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
     letter-spacing: 0.5px;
     text-transform: uppercase;
@@ -300,7 +311,7 @@ body {
 }
 
 .tagline {
-    font-size: 12px;
+    font-size: var(--text-sm);
     color: var(--gray-500);
     font-weight: 400;
 }
@@ -316,7 +327,7 @@ body {
 
 .nav-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -356,7 +367,7 @@ body {
     background: transparent;
     text-align: left;
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: var(--text-base);
     font-weight: 500;
     color: var(--gray-600);
     cursor: pointer;
@@ -387,7 +398,7 @@ body {
     color: var(--gray-600);
     cursor: pointer;
     transition: all 0.2s var(--ease-out);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-family: var(--font-mono);
     font-weight: 600;
     display: flex;
@@ -426,7 +437,7 @@ body.dark-mode .week-action-btn:hover {
     background: transparent;
     border-radius: 6px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -450,7 +461,7 @@ body.dark-mode .week-action-btn:hover {
 
 .timer-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -464,7 +475,7 @@ body.dark-mode .week-action-btn:hover {
 
 .timer-display {
     font-family: var(--font-mono);
-    font-size: 36px;
+    font-size: var(--text-2xl);
     font-weight: 600;
     color: var(--black);
     margin: 10px 0;
@@ -472,7 +483,7 @@ body.dark-mode .week-action-btn:hover {
 }
 
 .timer-mode {
-    font-size: 11px;
+    font-size: var(--text-xs);
     color: var(--gray-600);
     margin-bottom: 12px;
 }
@@ -489,7 +500,7 @@ body.dark-mode .week-action-btn:hover {
     background: transparent;
     border-radius: 6px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -518,7 +529,7 @@ body.dark-mode .week-action-btn:hover {
     background: transparent;
     border-radius: 6px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -551,7 +562,7 @@ body.dark-mode .timer-settings-btn:hover {
 
 .setting-label {
     display: block;
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     color: var(--gray-700);
     margin-bottom: 8px;
@@ -576,7 +587,7 @@ body.dark-mode .setting-label {
 
 .progress-mini-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -612,14 +623,14 @@ body.dark-mode .setting-label {
 
 .stat-mini-number {
     font-family: var(--font-mono);
-    font-size: 20px;
+    font-size: var(--text-lg);
     font-weight: 600;
     color: var(--black);
 }
 
 
 .stat-mini-label {
-    font-size: 10px;
+    font-size: var(--text-2xs);
     color: var(--gray-500);
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -635,7 +646,7 @@ body.dark-mode .setting-label {
 
 .data-label {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -655,7 +666,7 @@ body.dark-mode .setting-label {
     background: transparent;
     border-radius: 6px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -675,7 +686,7 @@ body.dark-mode .setting-label {
 }
 
 .data-icon {
-    font-size: 14px;
+    font-size: var(--text-base);
     font-weight: 700;
 }
 
@@ -696,7 +707,7 @@ body.dark-mode .setting-label {
     border-radius: 6px;
     color: inherit;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -717,7 +728,7 @@ body.dark-mode .setting-label {
 }
 
 .page-title {
-    font-size: 42px;
+    font-size: var(--text-display);
     font-weight: 800;
     letter-spacing: -1px;
     color: var(--black);
@@ -725,7 +736,7 @@ body.dark-mode .setting-label {
 }
 
 .page-subtitle {
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--gray-500);
     font-weight: 400;
 }
@@ -778,7 +789,7 @@ body.dark-mode .setting-label {
 }
 
 .day-name-input {
-    font-size: 24px;
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--black);
     border: none;
@@ -797,7 +808,7 @@ body.dark-mode .setting-label {
 
 .work-schedule-badge {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -839,7 +850,7 @@ body.dark-mode .setting-label {
 }
 
 .section-title-input {
-    font-size: 16px;
+    font-size: var(--text-md);
     font-weight: 600;
     color: var(--black);
     border: none;
@@ -866,7 +877,7 @@ body.dark-mode .setting-label {
     background: transparent;
     border-radius: 6px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -912,7 +923,7 @@ body.dark-mode .setting-label {
 .task-drag-handle {
     color: var(--gray-600);
     cursor: grab;
-    font-size: 14px;
+    font-size: var(--text-base);
     user-select: none;
     padding: 0;
     margin: 0;
@@ -968,7 +979,7 @@ body.dark-mode .task-drag-handle:hover {
 
 .task-text {
     flex: 1;
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--black);
     border: none;
     background: transparent;
@@ -997,7 +1008,7 @@ body.dark-mode .task-drag-handle:hover {
 
 .task-estimate {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     color: var(--gray-500);
     background: var(--white);
@@ -1033,7 +1044,7 @@ body.dark-mode .task-drag-handle:hover {
 
 .task-time {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     color: var(--gray-600);
     background: var(--white);
@@ -1069,7 +1080,7 @@ body.dark-mode .task-drag-handle:hover {
 /* Reminder chip on a task, styled like the time chip */
 .task-reminder {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     color: var(--gray-600);
     background: var(--white);
@@ -1119,7 +1130,7 @@ body.dark-mode .task-reminder.invalid {
     color: var(--gray-600);
     cursor: pointer;
     transition: all 0.2s var(--ease-out);
-    font-size: 16px;
+    font-size: var(--text-md);
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1139,7 +1150,7 @@ body.dark-mode .task-reminder.invalid {
     background: transparent;
     border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1170,7 +1181,7 @@ body.dark-mode .task-reminder.invalid {
 }
 
 .notes-title {
-    font-size: 14px;
+    font-size: var(--text-base);
     font-weight: 600;
     color: var(--black);
     font-family: var(--font-display);
@@ -1182,7 +1193,7 @@ body.dark-mode .task-reminder.invalid {
     padding: 14px;
     border: 1px solid var(--gray-300);
     border-radius: 8px;
-    font-size: 13px;
+    font-size: var(--text-base);
     font-family: var(--font-display);
     color: var(--black);
     background: var(--gray-100);
@@ -1241,7 +1252,7 @@ body.dark-mode .task-reminder.invalid {
 }
 
 .modal-header {
-    font-size: 24px;
+    font-size: var(--text-xl);
     font-weight: 700;
     color: var(--black);
     margin-bottom: 24px;
@@ -1249,14 +1260,14 @@ body.dark-mode .task-reminder.invalid {
 }
 
 .modal-message {
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--gray-700);
     margin-bottom: 24px;
     line-height: 1.6;
 }
 
 .confirm-message {
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--gray-600);
     margin-bottom: 24px;
     line-height: 1.6;
@@ -1268,7 +1279,7 @@ body.dark-mode .task-reminder.invalid {
     margin-bottom: 16px;
     border: 1px solid var(--gray-300);
     border-radius: 8px;
-    font-size: 14px;
+    font-size: var(--text-base);
     font-family: var(--font-display);
     color: var(--black);
     background: var(--white);
@@ -1293,7 +1304,7 @@ body.dark-mode .task-reminder.invalid {
     border: none;
     border-radius: 8px;
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1357,7 +1368,7 @@ body.dark-mode .task-reminder.invalid {
     padding: 16px 24px;
     border-radius: 8px;
     font-family: var(--font-display);
-    font-size: 14px;
+    font-size: var(--text-base);
     font-weight: 500;
     box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
     pointer-events: auto;
@@ -1388,7 +1399,7 @@ body.dark-mode .toast {
 }
 
 .toast-icon {
-    font-size: 18px;
+    font-size: var(--text-lg);
     flex-shrink: 0;
 }
 
@@ -1439,7 +1450,7 @@ body.dark-mode .toast {
     }
 
     .page-title {
-        font-size: 32px;
+        font-size: var(--text-2xl);
     }
 
     .day-card-header {
@@ -1457,7 +1468,7 @@ body.dark-mode .toast {
     }
 
     .day-name-input {
-        font-size: 20px;
+        font-size: var(--text-lg);
     }
 
     .task-item {
@@ -1515,7 +1526,7 @@ body.dark-mode .help-btn:hover {
 
 .shortcut-category {
     font-family: var(--font-mono);
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 1px;
@@ -1537,7 +1548,7 @@ body.dark-mode .help-btn:hover {
 
 kbd {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     padding: 6px 12px;
     background: var(--gray-100);
@@ -1551,7 +1562,7 @@ kbd {
 
 .shortcut-item span {
     flex: 1;
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--gray-700);
 }
 
@@ -1597,7 +1608,7 @@ body.dark-mode .shortcut-item span {
 
 .view-btn {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1645,7 +1656,7 @@ body.dark-mode .view-btn[aria-pressed="true"] {
 }
 
 .view-hint {
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--gray-500);
 }
 
@@ -1680,7 +1691,7 @@ body.dark-mode .view-hint {
 
 .day-strip-arrow {
     width: 40px;
-    font-size: 20px;
+    font-size: var(--text-lg);
     flex-shrink: 0;
 }
 
@@ -1701,7 +1712,7 @@ body.dark-mode .view-hint {
 .day-pill-weekday,
 .day-pill-count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1709,7 +1720,7 @@ body.dark-mode .view-hint {
 }
 
 .day-pill-date {
-    font-size: 20px;
+    font-size: var(--text-lg);
     font-weight: 700;
 }
 
@@ -1748,7 +1759,7 @@ body.dark-mode .day-pill.active .day-pill-count {
 }
 
 .day-card-focus .day-name-input {
-    font-size: 30px;
+    font-size: var(--text-2xl);
 }
 
 /* ===== MONTH VIEW ===== */
@@ -1768,7 +1779,7 @@ body.dark-mode .day-pill.active .day-pill-count {
 
 .month-weekday {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: var(--text-xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1820,7 +1831,7 @@ body.dark-mode .day-pill.active .day-pill-count {
 }
 
 .month-date {
-    font-size: 14px;
+    font-size: var(--text-base);
     font-weight: 700;
 }
 
@@ -1841,7 +1852,7 @@ body.dark-mode .day-pill.active .day-pill-count {
     top: 12px;
     right: 10px;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     color: var(--gray-500);
 }
@@ -1855,7 +1866,7 @@ body.dark-mode .day-pill.active .day-pill-count {
 
 .month-task,
 .month-more {
-    font-size: 12px;
+    font-size: var(--text-sm);
     line-height: 1.4;
     white-space: nowrap;
     overflow: hidden;
@@ -1878,7 +1889,7 @@ body.dark-mode .day-pill.active .day-pill-count {
 
 .month-more {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     color: var(--gray-500);
 }
 
@@ -1960,7 +1971,7 @@ body.dark-mode .month-cell.today .month-date {
 .cal-day-weekday,
 .cal-unscheduled {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -1968,7 +1979,7 @@ body.dark-mode .month-cell.today .month-date {
 }
 
 .cal-day-date {
-    font-size: 18px;
+    font-size: var(--text-lg);
     font-weight: 700;
 }
 
@@ -1984,7 +1995,7 @@ body.dark-mode .month-cell.today .month-date {
 
 .cal-hour {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     color: var(--gray-500);
     text-align: right;
     padding: 2px 8px 0 0;
@@ -2038,13 +2049,13 @@ body.dark-mode .month-cell.today .month-date {
 
 .cal-event-time {
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     opacity: 0.75;
 }
 
 .cal-event-text {
-    font-size: 12px;
+    font-size: var(--text-sm);
     font-weight: 600;
     line-height: 1.3;
     overflow-wrap: anywhere;
@@ -2158,7 +2169,7 @@ body.dark-mode .cal-event.done {
 
 .subtask-count {
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     color: var(--gray-500);
     padding: 7px 4px;
@@ -2194,7 +2205,7 @@ body.dark-mode .cal-event.done {
 .subtask-drag-handle {
     color: var(--gray-500);
     cursor: grab;
-    font-size: 12px;
+    font-size: var(--text-sm);
     line-height: 1.8;
     user-select: none;
     flex-shrink: 0;
@@ -2208,7 +2219,7 @@ body.dark-mode .cal-event.done {
 
 .subtask-text {
     flex: 1;
-    font-size: 13px;
+    font-size: var(--text-base);
     color: var(--black);
     border: none;
     background: transparent;
@@ -2228,7 +2239,7 @@ body.dark-mode .cal-event.done {
 .subtask-delete {
     width: 24px;
     height: 24px;
-    font-size: 14px;
+    font-size: var(--text-base);
 }
 
 body.dark-mode .subtask-list {
@@ -2273,7 +2284,7 @@ body.dark-mode .subtask-count {
     }
 
     .day-pill-date {
-        font-size: 16px;
+        font-size: var(--text-md);
     }
 
     .day-pill-count {
@@ -2348,7 +2359,7 @@ body.dark-mode .subtask-count {
     border-radius: 50%;
     background: transparent;
     color: var(--black);
-    font-size: 20px;
+    font-size: var(--text-lg);
     line-height: 1;
     cursor: pointer;
     transition: all 0.2s var(--ease-out);
@@ -2395,7 +2406,7 @@ body.dark-mode .help-close-btn:hover {
 }
 
 .help-modal-content .shortcut-item span {
-    font-size: 13px;
+    font-size: var(--text-sm);
 }
 
 .help-modal-content .modal-buttons {
@@ -2422,7 +2433,7 @@ body.dark-mode .help-close-btn:hover {
     border-radius: 10px;
     background: var(--white);
     color: var(--black);
-    font-size: 18px;
+    font-size: var(--text-lg);
     cursor: pointer;
 }
 
@@ -2493,7 +2504,7 @@ body.dark-mode .menu-btn {
 
 @media (max-width: 640px) {
     .page-title {
-        font-size: 26px;
+        font-size: var(--text-xl);
         letter-spacing: -0.5px;
         overflow-wrap: anywhere;
     }
@@ -2510,7 +2521,7 @@ body.dark-mode .menu-btn {
 
 .off-day-toggle {
     font-family: var(--font-mono);
-    font-size: 13px;
+    font-size: var(--text-sm);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -2770,7 +2781,7 @@ body.dark-mode input[type="time"].modal-input {
 
 .reminder-preview {
     margin: 16px 0 0;
-    font-size: 14px;
+    font-size: var(--text-base);
     font-weight: 600;
     color: var(--black);
     line-height: 1.5;
@@ -2798,7 +2809,7 @@ body.dark-mode .reminder-preview.warning {
     display: grid;
     gap: 10px;
     justify-items: start;
-    font-size: 13px;
+    font-size: var(--text-base);
     line-height: 1.5;
     color: var(--gray-700);
 }
@@ -2808,7 +2819,7 @@ body.dark-mode .reminder-preview.warning {
 }
 
 .reminder-note {
-    font-size: 12px;
+    font-size: var(--text-sm);
     color: var(--gray-500);
 }
 
@@ -2851,7 +2862,7 @@ body.dark-mode .reminder-note {
 }
 
 .reminder-toast-meta {
-    font-size: 13px;
+    font-size: var(--text-base);
     opacity: 0.75;
 }
 
@@ -2869,7 +2880,7 @@ body.dark-mode .reminder-note {
     border-radius: 6px;
     color: inherit;
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -2889,7 +2900,7 @@ body.dark-mode .reminder-note {
     width: 26px;
     height: 26px;
     padding: 0;
-    font-size: 16px;
+    font-size: var(--text-md);
     line-height: 1;
     border-color: transparent;
 }
@@ -2907,7 +2918,7 @@ body.dark-mode .reminder-note {
     text-transform: none;
     letter-spacing: 0;
     font-family: var(--font-display);
-    font-size: 13px;
+    font-size: var(--text-base);
     padding: 8px 10px;
     border-color: rgba(255, 255, 255, 0.3);
 }
@@ -2918,7 +2929,7 @@ body.dark-mode .reminder-note {
 }
 
 .missed-reminder-when {
-    font-size: 12px;
+    font-size: var(--text-sm);
     opacity: 0.75;
 }
 
@@ -3064,7 +3075,7 @@ body.theme-piano .cal-event.done {
     background: transparent;
     color: var(--black);
     font-family: var(--font-mono);
-    font-size: 10px;
+    font-size: var(--text-2xs);
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.5px;
@@ -3098,7 +3109,7 @@ body.theme-piano .cal-event.done {
     display: flex;
     align-items: center;
     gap: 10px;
-    font-size: 14px;
+    font-size: var(--text-base);
     color: var(--black);
     cursor: pointer;
 }
@@ -3120,7 +3131,7 @@ body.dark-mode .setting-check input {
 
 .setting-hint {
     margin: 6px 0 0 28px;
-    font-size: 12px;
+    font-size: var(--text-sm);
     line-height: 1.5;
     color: var(--gray-500);
 }

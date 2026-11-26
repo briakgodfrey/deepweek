@@ -19,10 +19,10 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     
     <!-- Fonts -->
-    <link rel="stylesheet" href="css/fonts.css?v=11">
+    <link rel="stylesheet" href="css/fonts.css?v=12">
     
     <!-- Styles -->
-    <link rel="stylesheet" href="css/styles.css?v=11">
+    <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 <body>
     <div class="app-container">
@@ -218,6 +218,14 @@
                 <label class="setting-label">Pomodoros until long break</label>
                 <input type="number" class="modal-input" id="pomosInput" min="1" value="4">
             </div>
+
+            <div class="setting-group setting-sound">
+                <label class="setting-check" for="timerSoundInput">
+                    <input type="checkbox" id="timerSoundInput" checked>
+                    <span>Play a chime when a session ends</span>
+                </label>
+                <button type="button" class="icon-btn" onclick="playTimerChime('shortBreak', true)" title="Play the end-of-focus chime">▶ Test</button>
+            </div>
             
             <div class="modal-buttons">
                 <button class="modal-btn secondary" onclick="closeTimerSettings()">Cancel</button>
@@ -349,11 +357,11 @@
     </div>
 
     <!-- Scripts -->
-    <script src="vendor/sortablejs/Sortable.min.js?v=11"></script>
-    <script src="js/timer.js?v=11"></script>
-    <script src="js/planner.js?v=11"></script>
-    <script src="js/reminders.js?v=11"></script>
-    <script src="js/pwa.js?v=11"></script>
+    <script src="vendor/sortablejs/Sortable.min.js?v=12"></script>
+    <script src="js/timer.js?v=12"></script>
+    <script src="js/planner.js?v=12"></script>
+    <script src="js/reminders.js?v=12"></script>
+    <script src="js/pwa.js?v=12"></script>
 
     <!-- Toast notifications -->
     <div id="toastContainer" class="toast-container"></div>

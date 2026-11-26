@@ -44,7 +44,7 @@ Deepweek started as my own planner. Today 4 users plan with it, and their feedba
 - **💾 Auto-Save** - Everything saves automatically to browser localStorage
 
 ### Productivity Tools
-- **🍅 Pomodoro Timer** - Built-in focus timer (25-min work / 5-min break)
+- **🍅 Pomodoro Timer** - Built-in focus timer (25-min work / 5-min break) that chimes when a session ends (turn it off or test it in Timer Settings) and stays on time in background tabs
 - **📊 Progress Tracking** - Real-time completion statistics
 - **🎨 Clean UI** - Minimalist monochrome design that stays out of your way
 - **🌸 Themes** - Light, Dark, Bloom (soft pastels and flowers) or Piano (ivory and ebony), picked from the swatches in the sidebar; **Ctrl + D** flips between dark and your light theme

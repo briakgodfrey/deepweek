@@ -1656,12 +1656,23 @@ function pianoSoundOn() {
     return currentTheme() === 'piano' && storageGet('pianoSound') !== 'off';
 }
 
-function playPianoNote(frequency, { delay = 0, volume = 0.16, length = 1.8 } = {}) {
+// Create or wake the audio context. Browsers only allow this after a click,
+// so the focus timer calls it from Start to be ready for its end-of-session chime.
+function unlockAudio() {
     try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
+        if (!AudioCtx) return null;
         audioContext = audioContext || new AudioCtx();
         if (audioContext.state === 'suspended') audioContext.resume();
+        return audioContext;
+    } catch (error) {
+        return null;
+    }
+}
+
+function playPianoNote(frequency, { delay = 0, volume = 0.16, length = 1.8 } = {}) {
+    try {
+        if (!unlockAudio()) return;
         const start = audioContext.currentTime + delay;
 
         // Quick attack, long fade, and a filter that darkens the tone as it rings

@@ -5,11 +5,16 @@ let timerSettings = {
     shortBreak: 5,
     longBreak: 15,
     pomosUntilLongBreak: 4,
-    completedPomos: 0
+    completedPomos: 0,
+    sound: true
 };
 let timerSeconds = timerSettings.focusLength * 60;
 let timerMode = 'focus'; // 'focus', 'shortBreak', 'longBreak'
 let isRunning = false;
+// The countdown runs against a fixed end time, because browsers slow down
+// timers in background tabs; counting seconds one by one would end late there
+let timerEndsAt = null;
+let timerEndTimeout = null;
 
 function formatTime(seconds) {
     const mins = Math.floor(seconds / 60);
@@ -22,58 +27,84 @@ function startTimer() {
     isRunning = true;
     document.getElementById('startBtn').style.display = 'none';
     document.getElementById('pauseBtn').style.display = 'inline-block';
-    
-    timerInterval = setInterval(() => {
-        timerSeconds--;
-        document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-        
-        if (timerSeconds <= 0) {
-            clearInterval(timerInterval);
-            isRunning = false;
-            
-            // Determine next mode
-            if (timerMode === 'focus') {
-                timerSettings.completedPomos++;
-                
-                // Check if it's time for a long break
-                if (timerSettings.completedPomos % timerSettings.pomosUntilLongBreak === 0) {
-                    timerMode = 'longBreak';
-                    timerSeconds = timerSettings.longBreak * 60;
-                    document.getElementById('timerMode').textContent = 'Long Break';
-                } else {
-                    timerMode = 'shortBreak';
-                    timerSeconds = timerSettings.shortBreak * 60;
-                    document.getElementById('timerMode').textContent = 'Short Break';
-                }
-            } else {
-                timerMode = 'focus';
-                timerSeconds = timerSettings.focusLength * 60;
-                document.getElementById('timerMode').textContent = 'Focus Mode';
-            }
-            
-            document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-            document.getElementById('startBtn').style.display = 'inline-block';
-            document.getElementById('pauseBtn').style.display = 'none';
-            
-            // Notification (sendSystemNotification also works on Android and installed iPhone apps)
-            sendSystemNotification(timerMode === 'focus' ? 'Break is over!' : 'Time to focus!', {
-                tag: 'focus-timer',
-                icon: 'assets/icons/icon-192.png'
-            });
+
+    // Browsers only allow sound after a click, so get audio ready now for the chime later
+    if (typeof unlockAudio === 'function') unlockAudio();
+
+    timerEndsAt = Date.now() + timerSeconds * 1000;
+    timerInterval = setInterval(tickTimer, 1000);
+    timerEndTimeout = setTimeout(finishSession, timerSeconds * 1000);
+}
+
+function tickTimer() {
+    timerSeconds = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
+    document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+    if (timerSeconds <= 0) finishSession();
+}
+
+function stopCountdown() {
+    clearInterval(timerInterval);
+    clearTimeout(timerEndTimeout);
+    isRunning = false;
+}
+
+function finishSession() {
+    if (!isRunning) return;
+    stopCountdown();
+
+    // Determine next mode
+    if (timerMode === 'focus') {
+        timerSettings.completedPomos++;
+
+        // Check if it's time for a long break
+        if (timerSettings.completedPomos % timerSettings.pomosUntilLongBreak === 0) {
+            timerMode = 'longBreak';
+            timerSeconds = timerSettings.longBreak * 60;
+            document.getElementById('timerMode').textContent = 'Long Break';
+        } else {
+            timerMode = 'shortBreak';
+            timerSeconds = timerSettings.shortBreak * 60;
+            document.getElementById('timerMode').textContent = 'Short Break';
         }
-    }, 1000);
+    } else {
+        timerMode = 'focus';
+        timerSeconds = timerSettings.focusLength * 60;
+        document.getElementById('timerMode').textContent = 'Focus Mode';
+    }
+
+    document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+    document.getElementById('startBtn').style.display = 'inline-block';
+    document.getElementById('pauseBtn').style.display = 'none';
+
+    playTimerChime(timerMode);
+
+    // Notification (sendSystemNotification also works on Android and installed iPhone apps)
+    sendSystemNotification(timerMode === 'focus' ? 'Break is over!' : 'Time to focus!', {
+        tag: 'focus-timer',
+        icon: 'assets/icons/icon-192.png'
+    });
+}
+
+// End-of-session chime, in every theme: falling when focus ends, rising when
+// a break is over. Uses the piano synth in planner.js; off in Timer Settings.
+function playTimerChime(nextMode, force = false) {
+    if ((!force && timerSettings.sound === false) || typeof playPianoNote !== 'function') return;
+    const notes = nextMode === 'focus'
+        ? [523.25, 659.25, 783.99, 1046.5]   // C E G C: back to work
+        : [1046.5, 783.99, 659.25];          // C G E: time for a break
+    notes.forEach((frequency, i) => playPianoNote(frequency, { delay: i * 0.2, volume: 0.24, length: 2.4 }));
 }
 
 function pauseTimer() {
-    clearInterval(timerInterval);
-    isRunning = false;
+    if (isRunning) timerSeconds = Math.max(0, Math.ceil((timerEndsAt - Date.now()) / 1000));
+    stopCountdown();
+    document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
     document.getElementById('startBtn').style.display = 'inline-block';
     document.getElementById('pauseBtn').style.display = 'none';
 }
 
 function resetTimer() {
-    clearInterval(timerInterval);
-    isRunning = false;
+    stopCountdown();
     timerMode = 'focus';
     timerSeconds = timerSettings.focusLength * 60;
     document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
@@ -93,6 +124,7 @@ function openTimerSettings() {
     document.getElementById('shortBreakInput').value = timerSettings.shortBreak;
     document.getElementById('longBreakInput').value = timerSettings.longBreak;
     document.getElementById('pomosInput').value = timerSettings.pomosUntilLongBreak;
+    document.getElementById('timerSoundInput').checked = timerSettings.sound !== false;
     document.getElementById('timerSettingsModal').classList.add('active');
 }
 
@@ -119,6 +151,7 @@ function saveTimerSettings() {
     timerSettings.shortBreak = shortBreak;
     timerSettings.longBreak = longBreak;
     timerSettings.pomosUntilLongBreak = pomos;
+    timerSettings.sound = document.getElementById('timerSoundInput').checked;
     
     // Save to localStorage
     try {
@@ -155,6 +188,7 @@ function loadTimerSettings() {
     ['focusLength', 'shortBreak', 'longBreak', 'pomosUntilLongBreak'].forEach(key => {
         if (positiveInt(saved[key])) timerSettings[key] = saved[key];
     });
+    if (typeof saved.sound === 'boolean') timerSettings.sound = saved.sound;
     if (Number.isInteger(saved.completedPomos) && saved.completedPomos >= 0) {
         timerSettings.completedPomos = saved.completedPomos;
     }

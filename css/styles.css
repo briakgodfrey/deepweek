@@ -3084,3 +3084,36 @@ body.theme-piano .cal-event.done {
     color: var(--gray-500);
     border-style: dashed;
 }
+
+/* ===== TIMER SOUND SETTING ===== */
+.setting-sound {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.setting-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 14px;
+    color: var(--black);
+    cursor: pointer;
+}
+
+.setting-check input {
+    width: 18px;
+    height: 18px;
+    accent-color: var(--accent);
+    cursor: pointer;
+}
+
+body.dark-mode .setting-check {
+    color: var(--dark-text);
+}
+
+body.dark-mode .setting-check input {
+    accent-color: var(--dark-text);
+}

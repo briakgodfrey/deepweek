@@ -16,6 +16,9 @@
     --ink-50: #fafafa;
     --surface: #ffffff;
     --accent: #0a0a0a;
+    /* Status colors pair with a text label, so meaning never rests on color alone */
+    --status-overdue: #B42318;
+    --status-today: #1D5FD0;
     
     --font-display: 'Manrope', sans-serif;
     --font-mono: 'IBM Plex Mono', monospace;
@@ -53,6 +56,8 @@ body.dark-mode {
     --ink-50: #151515;
     --surface: #0f0f0f;
     --accent: #ffffff;
+    --status-overdue: #F28B82;
+    --status-today: #7AB4FF;
     background: var(--surface);
     color: var(--text);
 }
@@ -763,6 +768,7 @@ body {
 
 .task-text {
     flex: 1;
+    min-width: 0;
     font-size: var(--size-base);
     color: var(--text);
     border: none;
@@ -1235,6 +1241,51 @@ body {
     .task-item {
         flex-wrap: wrap;
     }
+}
+
+/* ===== STATUS ===== */
+/* Uses ::after because the Piano theme draws its keys with ::before.
+   Today: a bar across the top of today's card and a Today label.
+   Overdue: unfinished tasks on past days get an edge and an Overdue label. */
+.day-card.is-today {
+    position: relative;
+}
+
+.day-card.is-today::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: var(--status-today);
+}
+
+.task-item.is-overdue,
+.task-item.is-overdue:hover {
+    box-shadow: inset 3px 0 0 var(--status-overdue);
+}
+
+.status-chip {
+    flex-shrink: 0;
+    align-self: center;
+    padding: 3px 8px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: var(--size-2xs);
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.status-overdue {
+    color: var(--status-overdue);
+}
+
+.status-today {
+    color: var(--status-today);
 }
 
 /* ===== HELP BUTTON ===== */
@@ -1772,6 +1823,8 @@ kbd {
 
 /* ===== SUBTASKS ===== */
 .task-block {
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
     display: grid;
     gap: 6px;
 }
@@ -2185,6 +2238,8 @@ body.theme-bloom {
     --ink-50: #FFF6F7;
     --surface: #FFFDFC;
     --accent: #D98BA5;
+    --status-overdue: #A8325A;
+    --status-today: #5B4BB7;
     --bloom-rose: #F9D9E3;
     --bloom-rose-edge: #EDB5C8;
     --bloom-lavender: #E7DDF7;
@@ -2508,6 +2563,8 @@ body.theme-piano {
     --ink-50: #F9F6EF;
     --surface: #FFFDF8;
     --accent: #9A7633;
+    --status-overdue: #9B2C2C;
+    --status-today: #285E86;
     --piano-keys: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='98' height='20' viewBox='0 0 98 20'%3E%3Crect width='98' height='20' fill='%23FFFDF8'/%3E%3Cline x1='14' y1='0' x2='14' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='28' y1='0' x2='28' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='42' y1='0' x2='42' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='56' y1='0' x2='56' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='70' y1='0' x2='70' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Cline x1='84' y1='0' x2='84' y2='20' stroke='%23CFC6B4' stroke-width='1'/%3E%3Crect x='9.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='23.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='51.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='65.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Crect x='79.5' y='0' width='9' height='12' rx='1' fill='%231C1A17'/%3E%3Cline x1='0' y1='19.5' x2='98' y2='19.5' stroke='%23CFC6B4'/%3E%3C/svg%3E");
     background: #FBF8F1 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='420' height='170' viewBox='0 0 420 170'%3E%3Cline x1='0' y1='50' x2='420' y2='50' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='59' x2='420' y2='59' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='68' x2='420' y2='68' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='77' x2='420' y2='77' stroke='%23E6DECD' stroke-width='1'/%3E%3Cline x1='0' y1='86' x2='420' y2='86' stroke='%23E6DECD' stroke-width='1'/%3E%3Cg opacity='0.55'%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='70' cy='77' rx='4.6' ry='3.3' transform='rotate(-20 70 77)' stroke='none'/%3E%3Cline x1='74' y1='76' x2='74' y2='53' stroke-width='1.4'/%3E%3Cpath d='M74 53 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='110' cy='64' rx='4.6' ry='3.3' transform='rotate(-20 110 64)' stroke='none'/%3E%3Cline x1='114' y1='63' x2='114' y2='40' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='260' cy='82' rx='4.6' ry='3.3' transform='rotate(-20 260 82)' stroke='none'/%3E%3Cline x1='264' y1='81' x2='264' y2='58' stroke-width='1.4'/%3E%3Cpath d='M264 58 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='300' cy='59' rx='4.6' ry='3.3' transform='rotate(-20 300 59)' stroke='none'/%3E%3Cline x1='304' y1='58' x2='304' y2='35' stroke-width='1.4'/%3E%3C/g%3E%3Cg fill='%23C9BFAB' stroke='%23C9BFAB'%3E%3Cellipse cx='338' cy='68' rx='4.6' ry='3.3' transform='rotate(-20 338 68)' stroke='none'/%3E%3Cline x1='342' y1='67' x2='342' y2='44' stroke-width='1.4'/%3E%3Cpath d='M342 44 q7 5 6 13' fill='none' stroke-width='1.4'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
     background-size: 420px 170px;

@@ -949,7 +949,8 @@ function renderCalendarView(container) {
 
 function createDayCard(day) {
     const dayCard = document.createElement('div');
-    dayCard.className = 'day-card' + (day.isOffDay ? ' off-day' : '');
+    const isToday = day.date === toISODate(new Date());
+    dayCard.className = 'day-card' + (day.isOffDay ? ' off-day' : '') + (isToday ? ' is-today' : '');
     const hasSchedule = day.workSchedule && day.workSchedule !== 'Edit Schedule';
 
     dayCard.innerHTML = `
@@ -960,6 +961,7 @@ function createDayCard(day) {
                     onclick="this.select()">
             </div>
             <div class="day-header-actions">
+                ${isToday ? '<span class="status-chip status-today">Today</span>' : ''}
                 <button class="off-day-toggle" onclick="toggleOffDay('${day.id}')" aria-pressed="${day.isOffDay}"
                     title="${day.isOffDay ? 'Mark as a work day' : 'Mark as a day off'}">
                     ${day.isOffDay ? '✓ Off day' : 'Off day'}
@@ -1157,6 +1159,7 @@ function deleteSection(dayId, sectionId) {
 function renderTasks(day, section) {
     const container = document.getElementById(`tasks-${section.id}`);
     container.innerHTML = '';
+    const today = toISODate(new Date());
     
     section.tasks.forEach(task => {
         // Each task block holds the task row and its subtasks, so they drag together
@@ -1165,7 +1168,9 @@ function renderTasks(day, section) {
         taskBlock.dataset.taskId = task.id;
 
         const taskDiv = document.createElement('div');
-        taskDiv.className = 'task-item' + (task.completed ? ' completed' : '');
+        // Overdue: an unfinished task with text on a day before today
+        const isOverdue = !task.completed && task.text.trim() !== '' && day.date < today;
+        taskDiv.className = 'task-item' + (task.completed ? ' completed' : '') + (isOverdue ? ' is-overdue' : '');
         const subtasksDone = task.subtasks.filter(s => s.completed).length;
 
         taskDiv.innerHTML = `
@@ -1177,6 +1182,7 @@ function renderTasks(day, section) {
                 onchange="updateTaskText('${day.id}', '${section.id}', '${task.id}', this.value)"
                 onkeypress="if(event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); updateTaskText('${day.id}', '${section.id}', '${task.id}', this.value); this.blur(); }"
                 oninput="autoResize(this)">${escapeHtml(task.text)}</textarea>
+            ${isOverdue ? '<span class="status-chip status-overdue">Overdue</span>' : ''}
             ${task.subtasks.length ? `
                 <span class="subtask-count" title="Subtasks done">${subtasksDone}/${task.subtasks.length}</span>
             ` : ''}

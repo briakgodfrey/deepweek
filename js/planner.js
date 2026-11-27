@@ -597,6 +597,11 @@ function allTasks(day) {
     return day.sections.flatMap(section => section.tasks);
 }
 
+// Overdue: an unfinished task with text on a day before today
+function isTaskOverdue(task, day, today) {
+    return !task.completed && task.text.trim() !== '' && day.date < today;
+}
+
 function updateHeader() {
     const week = getCurrentWeek();
     const title = document.getElementById('weekTitle');
@@ -761,10 +766,14 @@ function renderMonthView(container) {
             `).join('');
             const more = tasks.length > 3 ? `<span class="month-more">+${tasks.length - 3} more</span>` : '';
             const count = tasks.length ? `<span class="month-count">${done}/${tasks.length}</span>` : '';
-            body = `${count}<span class="month-tasks">${preview}${more}</span>`;
-            label = `${formatDayName(date)}: ${tasks.length} tasks, ${done} done`;
+            const overdue = tasks.filter(t => isTaskOverdue(t, match.day, today)).length;
+            if (overdue) classes.push('has-overdue');
+            const overdueNote = overdue ? `<span class="month-overdue">${overdue}<span class="month-overdue-word"> overdue</span></span>` : '';
+            body = `${count}${overdueNote}<span class="month-tasks">${preview}${more}</span>`;
+            label = `${formatDayName(date)}: ${tasks.length} tasks, ${done} done${overdue ? `, ${overdue} overdue` : ''}`;
         }
 
+        if (iso === today) label = `Today, ${label}`;
         const action = match
             ? `openDay('${match.week.id}', '${match.day.id}')`
             : `startWeekOn('${iso}')`;
@@ -897,7 +906,7 @@ function renderCalendarView(container) {
         const date = parseISODate(day.date);
         return `
             <button class="cal-day-head${day.date === today ? ' today' : ''}" onclick="openDay('${week.id}', '${day.id}')">
-                <span class="cal-day-weekday">${date ? DAY_NAMES[date.getDay()].slice(0, 3) : escapeHtml(day.name)}</span>
+                <span class="cal-day-weekday">${date ? DAY_NAMES[date.getDay()].slice(0, 3) : escapeHtml(day.name)}${day.date === today ? ' · Today' : ''}</span>
                 <span class="cal-day-date">${date ? date.getDate() : ''}</span>
                 <span class="cal-unscheduled">${unscheduled ? `${unscheduled} untimed` : '&nbsp;'}</span>
             </button>
@@ -906,6 +915,7 @@ function renderCalendarView(container) {
 
     const bodies = columns.map(({ day, events }) => {
         const blocks = events.map(({ task, section, start, end, lane, lanes }) => {
+            const overdue = isTaskOverdue(task, day, today);
             const top = (start - firstHour * 60) * pxPerMinute;
             const height = Math.max((end - start) * pxPerMinute, 24);
             const width = 100 / lanes;
@@ -916,11 +926,11 @@ function renderCalendarView(container) {
             // How many lines of the name fit under the time label; the rest ends in "…"
             const textLines = Math.max(1, Math.floor((height - 21) / 15.6));
             return `
-                <button class="cal-event${compact}${tone}${task.completed ? ' done' : ''}"
+                <button class="cal-event${compact}${tone}${task.completed ? ' done' : ''}${overdue ? ' is-overdue' : ''}"
                     style="top:${top}px; --event-height:${height}px; --text-lines:${textLines}; left:${lane * width}%; width:calc(${width}% - 4px)"
                     onclick="openDay('${week.id}', '${day.id}')"
-                    title="${escapeHtml(task.time)} · ${label}">
-                    <span class="cal-event-time">${formatMinutes(start)}</span>
+                    title="${escapeHtml(task.time)} · ${label}${overdue ? ' · Overdue' : ''}">
+                    <span class="cal-event-time">${overdue ? 'Overdue' : formatMinutes(start)}</span>
                     <span class="cal-event-text">${label}</span>
                 </button>
             `;
@@ -1168,8 +1178,7 @@ function renderTasks(day, section) {
         taskBlock.dataset.taskId = task.id;
 
         const taskDiv = document.createElement('div');
-        // Overdue: an unfinished task with text on a day before today
-        const isOverdue = !task.completed && task.text.trim() !== '' && day.date < today;
+        const isOverdue = isTaskOverdue(task, day, today);
         taskDiv.className = 'task-item' + (task.completed ? ' completed' : '') + (isOverdue ? ' is-overdue' : '');
         const subtasksDone = task.subtasks.filter(s => s.completed).length;
 

@@ -1288,6 +1288,37 @@ body {
     color: var(--status-today);
 }
 
+/* Month view: past days with unfinished tasks get an edge and an
+   "overdue" count. Today's date circle uses --status-today (see .month-cell.today). */
+.month-cell.has-overdue {
+    box-shadow: inset 3px 0 0 var(--status-overdue);
+}
+
+.month-overdue {
+    font-family: var(--font-mono);
+    font-size: var(--size-2xs);
+    font-weight: 600;
+    color: var(--status-overdue);
+    white-space: nowrap;
+}
+
+/* Calendar view: today's column head gets a bar and a Today label;
+   overdue blocks get an edge, and "Overdue" replaces the time label
+   (the block's place on the grid still shows the time) */
+.cal-day-head.today {
+    box-shadow: inset 0 3px 0 var(--status-today);
+}
+
+.cal-day-head.today .cal-day-weekday,
+.cal-day-head.today .cal-day-date {
+    color: var(--status-today);
+}
+
+.cal-event.is-overdue {
+    box-shadow: inset 4px 0 0 var(--status-overdue);
+    padding-left: 9px;
+}
+
 /* ===== HELP BUTTON ===== */
 .content-header {
     display: flex;
@@ -1584,7 +1615,7 @@ kbd {
     min-width: 26px;
     height: 26px;
     border-radius: 13px;
-    background: var(--text);
+    background: var(--status-today);
     color: var(--surface);
 }
 
@@ -1686,10 +1717,6 @@ kbd {
     font-weight: 700;
 }
 
-.cal-day-head.today .cal-day-date {
-    text-decoration: underline;
-    text-underline-offset: 4px;
-}
 
 .cal-hours {
     display: flex;
@@ -1948,6 +1975,12 @@ kbd {
 
     .month-count {
         position: static;
+    }
+
+    /* Phone cells are too narrow for the word; the count, edge and
+       the cell's accessible label still say "overdue" */
+    .month-overdue-word {
+        display: none;
     }
 
     .subtask-list {
@@ -2297,11 +2330,6 @@ body.theme-bloom .day-pill.active .day-pill-count {
 
 body.theme-bloom .month-grid {
     background: var(--surface);
-}
-
-body.theme-bloom .month-cell.today .month-date {
-    background: #F4B6C8;
-    color: var(--text);
 }
 
 body.theme-bloom .month-task::before {
